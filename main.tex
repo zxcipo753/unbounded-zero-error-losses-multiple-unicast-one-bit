@@ -1614,9 +1614,14 @@ The program \texttt{verify.py} reproduces Table~\ref{tab:rank}, checks the field
 It checks addresses and unicast demands at small powers and runs a full block at $d=2$.
 The information bounds, feasibility argument, induction, averaging and limits are analytic.
 
+\head{Formalization scope}
+In a recursive model of exact decoding with independent uniform inputs, Lean~4 verifies a collision form of~\eqref{eq:local}, the finite sum bound underlying~\eqref{eq:unicsum} and the additive binary construction at length $48^d$.
+Lean also proves the counting form of~\eqref{eq:four} and, assuming the array properties of Lemma~\ref{lem:array}, verifies the core decoding steps in Sections~\ref{sec:bitfour} and~\ref{sec:twocode} for $n=16384m$, $m\ge8$, with one bit per block and with vanishing overflow on deletion.
+Python checks the scalar array separately, and the full feasible-view statement of Theorem~\ref{thm:kernel}, the passage to graph codes, the vanishing-error construction for Theorem~\ref{thm:power}, the two-unicast converse~\eqref{eq:sumtwo} and the capacity limits remain outside Lean.
+
 \section*{Author contributions and use of AI}
 
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \begingroup
 \small

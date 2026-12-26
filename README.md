@@ -1,8 +1,10 @@
 # Unbounded Zero-Error Losses in Multiple Unicast and the Value of One Bit
 
-Qian Peng and Peiwei Wu · December 27, 2026
+[Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) · December 27, 2026
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [MIT license](LICENSE)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Python checks](verify.py) · [Lean 4 companion](netcoding-unbounded-1bit-lean4-l111.tar.xz) · [Citation](CITATION.cff) · [MIT license](LICENSE)
+
+**Version 1.1.0** adds a partial Lean 4 formalization. The theorems and proofs in the paper are unchanged. Cite the paper using the [Zenodo concept DOI 10.5281/zenodo.25668768](https://doi.org/10.5281/zenodo.25668768). The manuscript hash in the companion identifies the [original manuscript, version 1.0.0](https://doi.org/10.5281/zenodo.25668769).
 
 ## Losses for multiple unicast
 
@@ -31,7 +33,20 @@ Here $c=41\log_2 3$, $b_*=3c+2\log_2 14$, $h=1/2048$ and $\delta=\tfrac12\log_2(
 
 In the last two rows, a single edge with a binary alphabet for the entire block restores the vanishing-error corner at zero error in the closed region. Without it, every two-pair zero-error code satisfies $r_L+r_R\le 2b_*-(\delta-13h)/23$. The exact two-pair value after deletion is undetermined. Graph sizes are upper bounds. The examples with a binary helper are separate from the growing family in Theorem 1. Under the reachability condition of Section 7.1, a helper with two possible words increases the zero-error common rate by at most a factor of two.
 
-## Build and check
+## Scope of the Lean 4 proofs
+
+For each positive power $d$, `power_sum` bounds the total requested information under exact decoding and the word budgets of the recursive model. In the same model, `unicast_block` constructs an additive binary code of length $48^d$ with $(32^d/4)47^d$ input bits in total. The paper identifies those inputs with individual messages and realizes the code on the network.
+
+Two distinctions matter when reading the summary table in the archived `SCOPE.md`.
+
+1. **Collisions and feasible views.** For independent uniform inputs, `six_tests` and `block` prove the collision form of Lemma 1, equation (1). A collision means that two inputs can give the same output. `Tower.converse` uses these pairwise tests to bound information under recursive exact decoding. Pairwise compatibility alone does not give a view feasible for every input sharing an output. For example, the sets $\{a,b\}$, $\{b,c\}$ and $\{a,c\}$ intersect pairwise and have empty common intersection. Theorem 3 (`thm:kernel`) constructs kernels supported on feasible physical views. This existence claim remains outside Lean even for uniform inputs.
+2. **The deletion bound and the matching code.** `Helper.four_deleted` proves the finite counting form of Lemma 2, equation (13), for the four-source network. The general matching binary linear code is in **Section 4.1, Lemma 3** (`sec:linear`, `lem:match`). **Section 4.2** (`sec:integer`) applies it to the 26-edge example. Both the general construction and this application remain outside Lean.
+
+For the one-bit codes in Sections 5.2 and 6.3, `Helper.four_corner` and `Helper.two_corner` assume the scalar array properties of Lemma 4 (`Helper.Scalar`). They prove the core decoding steps for $n=16384m$ with $m\ge8$. One bit controls the whole block. On deletion, `Helper.deleted` shows that the probability of overflow tends to zero along these lengths. The companion's `scalar.py` checks the ternary array and parity maps in Python. The companion does not construct a `Helper.Scalar` instance in Lean.
+
+The paper supplies the passage from recursive tests to graph codes, the vanishing-error construction for Theorem 1, the two-unicast converse in equation (16) and the limiting capacity arguments. The full graph-capacity theorems are only partially formalized.
+
+## Building the paper and running the Python checks
 
 Run from this directory with Tectonic and Python 3.9 or later. The bibliography and diagram are part of the source. Tectonic may fetch standard TeX packages on the first build.
 
@@ -43,7 +58,7 @@ python3 -I -B -W error verify.py
 
 The rebuilt paper is `build/main.pdf`. The checker uses the standard library and assertions, so leave optimization disabled. A successful run prints `PASS` and exits with status 0. Keep the source beside the checker to include the printed-table comparisons. On macOS and Linux the script measures peak resident memory and checks that it stays below 350 MB. The measured value depends on the platform and interpreter.
 
-## What the program verifies
+## What `verify.py` checks
 
 - The ternary rank calculation is part of the proof. The program constructs the 112 labels, reduces the 70 relations over the field of three elements, and computes all 196 intersection dimensions, both from augmented ranks and directly from direction spaces. It also checks recovery of a point with either choice of the helper bit.
 - The field test covers the scalar inputs over the field of eight elements, the unordered-pair probabilities and entropy, and the numerical syndrome bounds.
@@ -53,3 +68,17 @@ The rebuilt paper is `build/main.pdf`. The checker uses the standard library and
 - The graph checks compare printed rows with the specifications and test topology, cuts, selected dependencies and capacities. They also verify the reachability condition in Section 7.1 on both graphs after deletion. Other checks include masking identities, selected chain-rule identities, separate left and right deficit coefficients, list bounds and integer scaling.
 
 General information inequalities, feasibility for all powers, existence by averaging and limiting rate statements are analytic arguments in the paper. The tests do not enumerate general network codes.
+
+## Checking the companion archive
+
+To verify the package and then the files inside the archive, run these commands in a fresh copy of the package.
+
+```sh
+shasum -a 256 -c SHA256SUMS.txt
+tar -xJf netcoding-unbounded-1bit-lean4-l111.tar.xz
+(cd LEAN_BUNDLE && shasum -a 256 -c SHA256SUMS)
+```
+
+The companion contains 28 Lean modules, including the root module, and 131 named project theorems. The archived `logs/nanoda.log` records a successful `nanoda_bin` check of 19,467 declarations including dependencies. `logs/statements.log` gives the theorem signatures, and `logs/axioms.log` lists the axioms used. The only axioms reported are `propext`, `Classical.choice` and `Quot.sound`.
+
+The checksum commands check file integrity. For the recorded Linux build and proof replay, see `LEAN_BUNDLE/README.md` and `LEAN_BUNDLE/verification.json` after extraction.

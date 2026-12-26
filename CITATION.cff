@@ -1,0 +1,40 @@
+cff-version: "1.2.0"
+message: "Please cite the paper when using its results, Python checks or Lean 4 formalization."
+type: software
+title: "Unbounded Zero-Error Losses in Multiple Unicast and the Value of One Bit"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+version: "1.1.0"
+date-released: "2026-12-27"
+doi: "10.5281/zenodo.25668768"
+repository-code: "https://github.com/zxcipo753/unbounded-zero-error-losses-multiple-unicast-one-bit"
+license: MIT
+keywords:
+  - network coding
+  - multiple unicast
+  - zero-error capacity
+  - edge removal
+  - cooperation
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Unbounded Zero-Error Losses in Multiple Unicast and the Value of One Bit"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  month: 12
+  version: "1.1.0"
+  doi: "10.5281/zenodo.25668768"

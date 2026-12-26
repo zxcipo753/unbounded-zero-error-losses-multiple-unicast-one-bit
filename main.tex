@@ -1,0 +1,1704 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.07in,top=0.94in,bottom=1.00in,footskip=30pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{20,68,99}
+\definecolor{accent}{RGB}{141,62,23}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Unbounded Zero-Error Losses in Multiple Unicast and the Value of One Bit},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Zero-error and vanishing-error capacity in noiseless directed acyclic networks},
+  pdfkeywords={network coding, edge removal, zero error, multiple unicast, cooperation}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\publicdoi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\van}{\mathrm{van}}
+\newcommand{\Cv}{C_{\van}}
+\newcommand{\Rv}{\mathcal R_{\van}}
+\newcommand{\Rz}{\mathcal R_0}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries #1.}\enspace\ignorespaces}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\bb}{\mathbf b}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{\vspace{-2.55em}\LARGE\bfseries Unbounded Zero-Error Losses in Multiple Unicast\\[3pt]
+and the Value of One Bit}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}\hspace{.3em} and Peiwei Wu}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+For each integer $d\ge1$ we construct a noiseless directed acyclic network with $k=32^d/4$ unicast pairs in which the common capacity falls from one with vanishing error to exactly $(47/48)^d$ with zero error.
+A binary linear code attains this rate at block length $48^d$ and also attains the maximum zero-error sum rate $k(47/48)^d$.
+Messages are independent and uniform, error is joint average block error, and relays may use arbitrary functions.
+Even at depth three with unit edges, both ratios admit polynomial lower bounds in $k$. Depth two precludes a gap for separate single-message sources with no incoming edges and sinks with no outgoing edges.
+The converse bounds the information in a family of feasible observations. An address rule separates the outside inputs needed to realize these observations. Conditioning on the other messages in each group turns the resulting bound into a sum bound for unicast.
+In a separate network with just two unicast pairs, one bit of cooperation over the entire block raises the zero-error common capacity strictly to its vanishing-error value.
+The bit selects between two permutations that exchange the ambiguous and unambiguous coordinates of a ternary array.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+With one message on a noiseless network, a sender can turn a code with small average error into a zero-error code by discarding the inputs on which it fails.
+With independent senders the retained inputs must form a Cartesian product, and even a sparse set of failures can meet every large product.
+How much common rate can be lost by requiring success on every tuple? How much communication between encoders can undo that loss?
+
+Write $\Cv$ for the largest common rate with vanishing joint average block error and $C_0$ for its zero-error counterpart, in bits per use.
+All graphs below are finite directed acyclic networks with noiseless edges. Each relay may choose an arbitrary function for each outgoing edge.
+
+Let $S_0$ and $S_{\van}$ denote the corresponding suprema of the sum of the rates. In multiple unicast each source has a distinct sink requesting only its message.
+
+\begin{theorem}[Amplification in multiple unicast]\label{thm:power}
+For each integer $d\ge1$ there is a depth-three network with $k=32^d/4$ independent unicast pairs and rational edge capacities such that
+\[
+ \Cv=1,\qquad S_{\van}\ge k,\qquad
+ C_0=S_0/k=(47/48)^d .
+\]
+A binary linear code attains both zero-error optima at length $48^d$.
+A simple depth-three graph with the same number of pairs and only unit edges satisfies
+\[
+ \Cv\ge1,\qquad (47/48)^d\le C_0\le S_0/k\le(47/48)^d+(5/8)^d .
+\]
+\end{theorem}
+
+On the first family $S_{\van}/S_0\ge\Cv/C_0=(4k)^{\log(48/47)/\log 32}$. The unit-edge lower bound has the same exponent. Time sharing bounds both ratios by $k$.
+
+\begin{theorem}[One bit per block]\label{thm:bit}
+There are networks with four sources and with two unicast pairs in which adding one directed edge with just two possible words per block raises $C_0$ strictly to $\Cv$. The edge leaves $\Cv$ unchanged. The four-source network has 16 vertices and 27 edges before the addition. The two-unicast network has 31 vertices and 67 edges before the addition.
+\end{theorem}
+
+An edge with a one-element alphabet can be replaced by a constant, so the alphabet size in Theorem~\ref{thm:bit} is minimal.
+On either graph a link of any fixed positive capacity suffices, however small. Its removal causes a discontinuity at zero in the \emph{zero-error} common capacity.
+Table~\ref{tab:rates} records the rates, including those of a smaller example with integer capacities.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Demands & Vertices & Edges & $\Cv$ & $C_0$ without cooperation\\
+\midrule
+Four sources, integer capacities & 16 & 26 & $24$ & $191/8$\\
+Four sources & 16 & 27 & $c$ & $c-(\delta-3h)/8$\\
+Two unicast pairs & 31 & 67 & $b_*$ & $\le b_*-(\delta-13h)/46$\\
+\bottomrule
+\end{tabular}
+\caption{Common rates on the original graphs. Here $t=\log_2 3$, $x=\log_2 14$,
+$c=41t$, $b_*=3c+2x$, $h=1/2048$ and $\delta=\tfrac12\log_2(49/48)>30h$.
+One additional bit per block attains the fourth column at zero error in the last two rows.
+The last row gives an upper bound after deletion.}
+\label{tab:rates}
+\end{table}
+
+\subsection{Prior work and proof strategy}
+
+Langberg and Effros studied the conversion from vanishing to zero error for co-located sources and index coding~\cite[Theorems~1 and~2]{colocated} and its relation to edge removal~\cite{edge}.
+For undirected networks the two closed regions coincide~\cite[Corollary~2]{undirected}.
+In the directed setting our earlier four-source example~\cite{four} has 21 vertices and 41 edges.
+Its vanishing-error region is a box, and zero error imposes one extra inequality with right side 167 against a corner value of 168.
+Our earlier two-unicast graph~\cite{two} has 76 vertices and 160 edges. It admits both rates 168 with vanishing error and has zero-error sum rate at most $336-1/26$.
+Five bits per block suffice in the helper construction of~\cite{four}, whose deleted graph simulates the four-source example. Nine suffice in~\cite{two}.
+These are sufficient budgets on different graphs. The new two-pair example reduces the graph size and the sufficient helper alphabet. Its guaranteed additive loss is smaller.
+
+Langberg and Effros~\cite[Theorem~3.1 and Corollary~3.1]{bit} established a single-bit gain for maximal-error capacity in a memoryless network containing Dueck's contraction multiple-access channel.
+Their theorem gives a gain with finitely many cooperation bits, and their corollary adds the bits successively to isolate one that changes the region.
+The channel transition law there is fixed. A prescribed binary adder also plays this role in Mergen's example~\cite{mergen}.
+In Theorem~\ref{thm:bit}, deletion leaves every relay free to redesign its entire map.
+A converse must rule out all such redesigns, including arbitrary mixing of the data sent on different edges by the same source.
+
+\head{Amplifying the loss}
+Blasiak, Kleinberg and Lubetzky~\cite[Theorem~1.2]{product} used lexicographic products to amplify a gap between linear and nonlinear network coding.
+Our comparison allows nonlinear codes on both sides. To iterate a converse for distributed encoders, we must control which collections of observations are possible.
+In \secref{sec:base} we turn the conditional resampling argument of~\cite{four}, related to the proof of inequality (I3) in~\cite[Theorem~1]{conditional}, into an inequality for stochastic encoders.
+In \secref{sec:power} a finite-field address assignment prevents two local explanations of one receiver's data from requiring conflicting values of an outside source.
+The receiver can then use its original zero-error decoder.
+
+\head{From repeated demands to unicast}
+A reduction that preserves feasibility at one specified rate need not preserve a ratio of capacities. For background on reductions to multiple unicast see~\cite{dz,wle}.
+We adapt the message splitting and addition used by Maleki, Cadambe and Jafar~\cite[Construction~1 and the proof of Theorem~2]{mcj} for groupcast index coding.
+For example, replace a message requested twice by independent $U_1,U_2$. Give each receiver the other message and run the old code on $U_1\oplus U_2$.
+This explains achievability. For the converse an arbitrary encoder may use the two inputs separately.
+If a feasible observation $T$ allows the first receiver to recover $U_1$ given $U_2$, then
+\[
+    I(U_1,U_2;T)\ge I(U_1;T\mid U_2)=H(U_1).
+\]
+We prove an upper bound on the \emph{sum} of these information costs before specifying any decoders. It charges each independent message once, without auxiliary rate constraints or an assumption of linearity.
+
+\head{One bit of cooperation}
+Independently and contemporaneously, the note~\cite{networkindex} adapts~\cite{four} to restore an unequal-rate corner for four sources by distributing a rare-event flag to encoders and sinks.
+It describes the entire region after deletion. Its growing gap compares unrestricted codes with vector linear codes over a single field.
+In our graphs the bit goes from one encoder to another and selects a column permutation of a ternary array. All further transmissions use ordinary edges.
+Sections~\ref{sec:four} and~\ref{sec:ternary} give exact common rates for four sources.
+In \secref{sec:unicast} we use the paired terminal wires and lifting of couplings from~\cite{two} to prove a gain for just two unicast pairs.
+Section~\ref{sec:depth} treats integer capacities and the depth threshold.
+
+\subsection{Rate conventions and the fixed-source bound}\label{sec:model}
+
+All logarithms are to base two. At length $n$ an edge of capacity $b$ carries one word from an alphabet of cardinality at most $2^{nb}$.
+A node computes each outgoing word from its incoming words and its own messages.
+Messages are independent and uniform on nonempty finite sets. A receiver demands a specified subset and a block fails if any receiver makes any error.
+We omit unrequested messages and vacuous local demands. A helper constrained to one bit per block is an exception to the ordinary capacity convention. Its alphabet has size at most two for every $n$, including when several payloads are encoded together.
+Random tapes independent of the inputs can be fixed by averaging. For zero error the intersection of the success events over finitely many input tuples still has probability one.
+
+For alphabet sizes $N_i$ the block rates are $r_i=n^{-1}\log N_i$.
+For each criterion take the closure of the downward hull of all limits of block rate vectors along sequences with $n\to\infty$.
+For $\Rz$ require exact recovery on every tuple at each length used. For $\Rv$ require the block error probability $P_e$ to tend to zero.
+For fixed $0<\ep<1$, $\mathcal R_\ep$ uses the asymptotic condition $\limsup P_e\le\ep$.
+Thus $\Rz\subseteq\Rv\subseteq\mathcal R_\ep$.
+For a positive vector $\bb$ write $C_{\star,\bb}=\sup\{\lambda\ge0:\lambda\bb\in\mathcal R_\star\}$, and omit $\bb$ for the all-ones direction. We take ratios only for positive denominators.
+Each graph, including the integer $d$ in Theorem~\ref{thm:power}, stays fixed throughout its coding limit. We vary $d$ only after taking that limit.
+
+\begin{proposition}\label{prop:cut}
+Let $m_i$ be the least directed min-cut from source $i$ to any sink demanding its message, computed using only ordinary edges. If all $m_i>0$, then for $k$ messages
+\[
+ \frac1k\min_i\frac{m_i}{b_i}
+ \ \le\ \left(\sum_i\frac{b_i}{m_i}\right)^{-1}
+ \ \le\ C_{0,\bb}\ \le\ C_{\van,\bb}\ \le\ C_{\ep,\bb}
+ \ \le\ \min_i\frac{m_i}{b_i}.
+\]
+If any $m_i=0$, all three radial capacities vanish.
+\end{proposition}
+\begin{proof}
+Fix the other messages. The cut words determine the estimate at the sink by topological simulation.
+On ordinary edges the cut has at most $2^{nm_i}$ possible transcripts. If a binary helper crosses it in the forward direction, multiply this bound by two.
+Averaging the resulting fraction of correct values gives
+\[
+              r_i\le m_i+n^{-1}\big(\xi+\log(1/(1-P_e))\big)
+\]
+whenever $P_e<1$, with $\xi=1$ for such a crossing and zero otherwise. The extra term vanishes in all three limits.
+For the lower bound, allocate time to message $i$ in proportion to $b_i/m_i$.
+Single-source multicast~\cite[Theorems~3.3 and~5.1]{multicast} gives simultaneous zero-error rates approaching $m_i$ to all its sinks in its allocated time. For real capacities approximate from below by rationals, clear denominators and use a large binary extension field. The finitely many cut capacities converge.
+\end{proof}
+
+For weights $\lambda_i\ge0$ the best zero-error weighted sum is at least $\max_i \lambda_i m_i$ and its fixed-error counterpart is at most $\sum_i\lambda_i m_i$. This gives the same factor $k$.
+Even when messages share vertices, one can bound the ratio by the number of source vertices.
+To see this, first remove any binary helper by fixing its most frequent value among the successful inputs and hardwiring that value at its head. At least half the original success probability remains, since all successful inputs with that value still succeed.
+Fix messages of limiting rate zero by averaging and drop their demands.
+Then, for each vertex separately, fix the outside messages so that its local demands succeed jointly with probability bounded below by a constant $\rho>0$ at all large lengths.
+Independently permute each local alphabet in each of $L$ trials. A fixed tuple misses every successful input with probability at most $(1-\rho)^L$.
+The cut bounds give $2^{O(n)}$ tuples, so some list of $L=O(n)$ trials covers all tuples.
+The vertex can simulate the code with the fixed outside inputs. It selects a successful trial, runs the code with the permuted inputs and sends the index to the requesting sinks in $O(\log n)$ extra uses along ordinary positive-capacity paths. They invert the indicated permutations.
+Every positive-rate demand has such a path by the cut bound.
+Time sharing these ordinary zero-error codes over vertices proves the assertion, as in the co-located conversion of~\cite{colocated}.
+
+\section{A four-source inequality for stochastic encoders}\label{sec:base}
+
+We first use integer capacities for which the nominal weighted sum is 96 and the zero-error upper bound is 95.
+Tighter descriptions of just two words will reduce the upper bound to 94.
+The useful feature is that the inequality behind this small deficit still applies when an encoder has random inputs from outside a chosen group of sources.
+
+Call an encoder output a \emph{letter} and a receiver specification a \emph{test}.
+A letter has a set of parent sources. A test sees some letters and some source messages and requests one message.
+To realize a letter, connect each parent to a fresh encoder, give the encoder one edge to a fresh head, and connect the head to each observing sink.
+Give side messages to the sink by direct source edges.
+Each parent or side edge has the source's nominal budget, and each copy from a head has the letter's capacity.
+For a converse we can give each sink the indicated full words, since the actual incoming words are functions of them.
+This convention implements the tests with ordinary edges and paths of length at most three.
+
+Let the four roles be $(C,X,Y,K)$ with budgets $\bb=(24,12,12,12)$.
+Table~\ref{tab:base} specifies the letters and tests. The weight of a letter counts its contribution to the converse.
+Write $t_s$ for the number of tests targeting role $s$, so $(t_C,t_X,t_Y,t_K)=(2,1,1,2)$.
+The two totals are
+\[
+        \sum_s t_s b_s=48+12+12+24=96,\qquad
+        \sum_z w_z c_z=14+12+48+21=95 .
+\]
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}[t]{@{}cccc@{}}
+\toprule
+Letter & Parents & Capacity & Weight\\
+$z$ & $P_z$ & $c_z$ & $w_z$\\
+\midrule
+$A$ & $C,X$ & 14 & 1\\
+$B$ & $C,Y$ & 12 & 1\\
+$W$ & $C,X,Y,K$ & 24 & 2\\
+$V$ & $X,Y$ & 21 & 1\\
+\bottomrule
+\end{tabular}\hspace{2.3em}
+\begin{tabular}[t]{@{}cccc@{}}
+\toprule
+Test & Target & Letters & Side inputs\\
+$r$ & $i(r)$ & $O_r$ & $D_r$\\
+\midrule
+0 & $C$ & $A,B$ & $X,Y$\\
+1 & $C$ & $W,V$ & $K$\\
+2 & $X$ & $W$ & $C,Y,K$\\
+3 & $Y$ & $W$ & $C,X,K$\\
+4 & $K$ & $W,A$ & $X$\\
+5 & $K$ & $W,B$ & $Y$\\
+\bottomrule
+\end{tabular}
+\caption{The four letters and six tests. A test's view consists of its letters and side inputs.}
+\label{tab:base}
+\end{table}
+
+\subsection{Resampling one view}\label{sec:resample}
+
+Let $M=(C,X,Y,K)$ consist of independent finite random vectors, taking each alphabet to be its support.
+Each letter is drawn from a conditional distribution, or kernel, on its parents.
+Given $M$, the four draws are independent.
+A view is \emph{feasible} for a target value if some choice of the remaining inputs and some supported letter draws produce it at that value.
+
+\begin{lemma}\label{lem:local}
+For each test $r$ there is a kernel from its target $M_{i(r)}$ to a view $T_r$ supported on feasible views for that target, such that
+\begin{equation}\label{eq:local}
+ \sum_{r=0}^5 I(M_{i(r)};T_r)
+ \ \le\ I(M;A)+I(M;B)+2I(M;W)+I(M;V).
+\end{equation}
+Each summand on the left uses its own joint law of target and view. No decoding hypothesis is needed.
+\end{lemma}
+
+\begin{proof}
+For tests 1 through 5 use the actual conditional distribution of the view given the target.
+For test 0 keep $(C,W,K)$ and draw $X',Y'$ independently given this triple from their respective conditional marginals.
+Independently generate $A',B'$ from $(C,X')$ and $(C,Y')$ with the original kernels.
+Take the law of $T_0=(X',A',Y',B')$ given $C$.
+All crossed pairs $(X',Y')$ are possible at this $C$ by product support.
+The new input might be unable to produce the retained $W$. Test 0 does not see it.
+
+The pairs $(X',A')$ and $(Y',B')$ are independent given $(C,W,K)$, and each has its old joint law with that triple.
+Give $W,K$ to the observer, use subadditivity conditional on $(W,K)$ and equality conditional on $(C,W,K)$, and recall $C\perp K$. This gives
+\[
+ I(C;T_0)\le I(C;W\mid K)+I(C;X,A\mid W,K)+I(C;Y,B\mid W,K).
+\]
+For test 1 we have $I(C;T_1)\le I(C;W\mid K)+I(M;V)$, since
+$H(V\mid C,W,K)\ge H(V\mid M,W)=H(V\mid M)$.
+The costs of tests 2 through 5 are
+\[
+ I(X;W\mid C,Y,K),\quad I(Y;W\mid C,X,K),\quad
+ I(K;W\mid A,X),\quad I(K;W\mid B,Y).
+\]
+Group one copy of $I(C;W\mid K)$ with the terms involving $(X,A)$ and the cost of test 3.
+Expanding $I(C;W,X,A\mid K)$ in the other order gives
+\[
+\begin{aligned}
+ &I(C;W\mid K)+I(C;X,A\mid W,K)+I(K;W\mid A,X)+I(Y;W\mid C,X,K)\\
+ &\quad= I(C;A\mid X)+I(C;W\mid A,X,K)+I(K;W\mid A,X)
+                         +I(Y;W\mid A,C,X,K)\\
+ &\quad= I(C;A\mid X)+H(W\mid A,X)-H(W\mid M)\\
+ &\quad\le I(M;A)+I(M;W).
+\end{aligned}
+\]
+Indeed $X$ is independent of $(C,K)$, and given $C,X$ the draw of $A$ is independent of $(K,Y,W)$.
+The three increments of information about $W$ telescope in the order $K,C,Y$ given $A,X$.
+Interchanging $(X,A)$ and $(Y,B)$ gives the other half of~\eqref{eq:local}.
+\end{proof}
+
+If every test is exact on the support, a feasible view identifies its target.
+The left side of~\eqref{eq:local} then equals $\sum_s t_sH(M_s)$.
+For deterministic encoders the right side is bounded by the weighted log sizes of the letter alphabets.
+The extra freedom to choose the six kernels separately will be essential in the induction. In particular, the law of a feasible view need not be the law of the view in the original code.
+
+\subsection{Achieving the nominal rates}\label{sec:field}
+
+We adapt the field construction of~\cite{four} by masking only one coefficient.
+Use $\F_8=\F_2[z]/(z^3+z+1)$ and $m=4n$ coordinates.
+Write $C=(\alpha,\beta)$, with $\alpha,\beta,X,Y,K$ independent uniform vectors in $\F_8^m$.
+Let $L_n$ be a binary $2n$ by $12n$ matrix acting on the binary coordinates of $\alpha$.
+With componentwise field operations put
+\[
+\begin{gathered}
+ d_0=\alpha-X-Y,\qquad e_0=\beta+XY,\\
+ A=(\alpha X+\beta,L_n\alpha),\qquad B=\alpha Y+\beta,\\
+ W=(d_0,e_0+K),\qquad V=(\{X_j,Y_j\})_{j=1}^{m}.
+\end{gathered}
+\]
+There are 36 unordered pairs with repetition, so $36^4<2^{21}$ suffices for $V$.
+Test 1 uses $W,K$ to obtain $d_0,e_0$ and the unordered pairs to obtain their coordinatewise sums and products, hence $C$.
+Knowing $\alpha$ and either input point, $d_0$ gives the other point for tests 2 and 3.
+At either point $s=X$ or $Y$ with evaluation $v=\alpha s+\beta$, characteristic two gives
+$e_0=v-s^2-d_0s$. Thus tests 4 and 5 recover $K$.
+
+Test 0 knows both points and evaluations. It obtains the slope wherever the points differ.
+If $j$ coordinates coincide, the missing slope bits occupy $3j$ known positions.
+For a uniform binary matrix each nonzero vector supported there is killed with probability $2^{-2n}$.
+A union bound gives conditional failure probability at most
+\[
+              \min(1,2^{3j-2n})\le (3/2)^{j-2n/3}.
+\]
+Averaging over $j\sim\operatorname{Bin}(4n,1/8)$ yields
+\[
+       (17/16)^{4n}(2/3)^{2n/3}
+        =\big((17/16)^{12}(2/3)^2\big)^{n/3}<2^{-n/27}.
+\]
+Fix a matrix attaining at most this mean. Once the slope is known, one evaluation gives the intercept.
+Thus all tests succeed jointly with error at most $2^{-n/27}$ for every $n$.
+
+\head{A smaller asymptotic budget}
+For amplification we also use the word capacities
+\begin{equation}\label{eq:tight}
+  (\gamma_A,\gamma_B,\gamma_W,\gamma_V)=(27/2,12,24,41/2),
+  \qquad \sum_z w_z\gamma_z=94 .
+\end{equation}
+Keep the same source alphabets. We can send word $z$ in at most $n\gamma_z+O(n^{2/3})$ bits with joint error tending to zero.
+Indeed, the number of repeated points has mean $n/2$ and variance $O(n)$. With probability tending to one it is at most $n/2+n^{2/3}/6$.
+Use $\lceil 3n/2+n^{2/3}\rceil$ syndrome rows. On this event the same union bound is at most $2^{-n^{2/3}/2}$ on average over the matrix, and we again fix a matrix by averaging.
+For $V$, an unordered pair has probability $1/64$ on a diagonal cell and $1/32$ on each off-diagonal outcome. Its entropy is
+\[
+                     (1/8)6+(7/8)5=41/8 .
+\]
+The negative log probability of the $4n$ pairs has mean $41n/2$ and variance $O(n)$.
+Index the sequences whose negative log probability is at most $41n/2+n^{2/3}$, using a default on the others. At most $2^{41n/2+n^{2/3}}$ indices are needed and Chebyshev's inequality bounds the overflow probability by $O(n^{-1/3})$.
+Only test 1 uses $V$. Both errors are therefore covered by a union bound. We will absorb all sublinear overheads by lengthening the physical block after composition.
+
+\subsection{A binary linear code on the same four letters}\label{sec:baseexact}
+
+The converse counts $W$ twice, once for each observation used to recover $K$.
+To make both charges tight, we use the same part of $K$ in two distinct sums. A second saving comes from adding parts of $X$ and $Y$ before sending them on $V$. The same sum occurs under the first part of $C$ in $W$. This lets the point receivers undo it without access to $V$.
+
+Write $a_z$ for the chosen word capacities. In each row we send $n_0\alpha b_s$ bits at source $s$ using at most $n_0a_z$ bits at letter $z$. All lengths in the last six columns are bits per block.
+\begin{center}
+\small
+\begin{tabular}{@{}lccrrrrrr@{}}
+\toprule
+Capacities & $n_0$ & $\alpha$ & $u_A$ & $u_B$ & $m$ & $p$ & $l$ & $z_0$\\
+\midrule
+$\gamma$ in~\eqref{eq:tight} & 4 & $47/48$ & 9 & 3 & 35 & 37 & 8 & 2\\
+$c$ in Table~\ref{tab:base} & 8 & $95/96$ & 19 & 3 & 73 & 75 & 18 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Split the four messages into binary strings as follows, with $u=u_A+u_B$.
+\[
+\begin{array}{rcl}
+ C=(C_A^0,C_B^0,P,Q,D) &\text{of lengths}& (u_A,u_B,p,p,l),\\
+ X=(X_0,X_1),\quad Y=(Y_0,Y_1) &\text{of lengths}& (u,m)\text{ each},\\
+ K=(K_p,K_l,K_z) &\text{of lengths}& (p,l,z_0).
+\end{array}
+\]
+Let $C^0$ concatenate $C_A^0,C_B^0$, let $\bar X_1,\bar Y_1$ be the zero extensions to $p$ bits, and write $\oplus$ for bitwise addition modulo two. Send
+\[
+\begin{aligned}
+ A&=(C_A^0,P,D),\qquad B=(C_B^0,Q,D),\qquad V=(X_0\oplus Y_0,X_1,Y_1),\\
+ W&=(C^0\oplus X_0\oplus Y_0,\ P\oplus\bar X_1\oplus K_p,\ Q\oplus\bar Y_1\oplus K_p,\ D\oplus K_l,\ K_z).
+\end{aligned}
+\]
+The lengths of $(A,B,W,V)$ are $(54,48,96,82)$ and $(112,96,192,168)$, respectively. Test 0 reads all of $C$ from $A,B$. Test 1 removes the masks from $W$ using $V,K$. Tests 2 and 3 remove $C^0$ from the first part of $W$ to get $X_0\oplus Y_0$, then subtract the known point component. With $C,K$ they obtain $X_1$ or $Y_1$ from the second or third part of $W$. Test 4 knows $P,D,X$ and test 5 knows $Q,D,Y$, so each obtains all three pieces of $K$.
+In particular $V$ uses only $X,Y$, as required by the parent rule.
+
+\section{Amplification by separating encoder inputs}\label{sec:power}
+
+An obstruction to a direct product proof is that two observations may use the same outside input.
+For independent fair bits $R,X$, the observations $R$ and $R\oplus X$ have zero individual information about $X$ and jointly determine it.
+Sampling the two observations independently given $X$ could produce a pair that no common $R$ explains.
+We assign addresses so that the observations needed by any one receiver can be explained with separate outside inputs.
+The receiver's own inputs must remain aligned.
+
+\subsection{The network and its addresses}\label{sec:addresses}
+
+Identify the roles $(C,X,Y,K)$, and separately the letters $(A,B,W,V)$, in that order with $0,1,\theta,1+\theta$ in $\F_4=\F_2[\theta]/(\theta^2+\theta+1)$.
+For power $d$ take $G=\F_4^m$ with $m=d-1$.
+The induction allows any $m\ge d-1$, keeping the same $G$ when the power decreases.
+For a role string $i$ and a letter string $e$, both of length $d$, define the address shift
+\begin{equation}\label{eq:phi}
+ \Phi_d(i,e)_a=
+ \begin{cases}
+ \displaystyle\sum_{k=1}^{d-a}i_k e_{k+a},&1\le a<d,\\[3pt]
+ 0,&d\le a\le m .
+ \end{cases}
+\end{equation}
+Only address arithmetic uses $\F_4$.
+Write $b(i)=\prod_k b_{i_k}$ and $t(i)=\prod_k t_{i_k}$, and likewise $c(e)=\prod_k c_{e_k}$ and $w(e)=\prod_k w_{e_k}$, with ordinary products.
+Call a string $l$ a parent of $e$, written $l\in P(e)$, if $l_k\in P_{e_k}$ for every $k$.
+
+\head{Sources and words}
+For each $i$ and $\beta\in G$ there is an independent source $M_{i,\beta}$ of nominal budget $b(i)$.
+For each $e$ and $p\in G$ there is a word $Y_{e,p}$ of capacity $c(e)$ and weight $w(e)$.
+Its parents are precisely the sources
+\[
+                        M_{l,\,p+\Phi_d(l,e)},\qquad l\in P(e).
+\]
+
+\head{Receivers}
+A test string $r=(r_1,\ldots,r_d)$ and address $\beta$ specify a sink with target $M_{i,\beta}$, where $i_k=i(r_k)$.
+It observes $Y_{e,\,\beta-\Phi_d(i,e)}$ for every $e$ with $e_k\in O_{r_k}$ for all $k$.
+For each such $e$ and each $k$ also give it the side sources
+\begin{equation}\label{eq:side}
+                       M_{l,\,\beta+\Phi_d(l,e)-\Phi_d(i,e)}
+\end{equation}
+where $l_j=i_j$ for $j<k$, $l_k\in D_{r_k}$ and $l_j\in P_{e_j}$ for $j>k$.
+Delete duplicate side inputs. None is the target, since $l_k\ne i_k$.
+Use the links from \secref{sec:base} throughout. In the tighter version replace $c(e)$ everywhere by $\gamma(e)=\prod_k\gamma_{e_k}$, with $\gamma_z$ from~\eqref{eq:tight}.
+All paths have at most three edges.
+
+\head{Two address identities}
+Write $i=(s,l)$ and $e=(z,f)$, where $l,f$ have length $d-1$.
+With $\widehat f=(f_1,\ldots,f_{d-1},0,\ldots,0)\in G$, splitting off $k=1$ gives
+\begin{equation}\label{eq:shift}
+  \Phi_d((s,l),(z,f))=\Phi_{d-1}(l,f)+s\widehat f .
+\end{equation}
+The shift is independent of the first letter $z$.
+For an outside role string $u$ with $u_1\ne i_1$, the differences
+\begin{equation}\label{eq:inject}
+             \Phi_d(u,(z,f))-\Phi_d(i,(z,f))
+\end{equation}
+are distinct as $f$ varies. Indeed, let $a$ be the last position where $f$ and $f'$ differ.
+In coordinate $a$ all terms with $k>1$ cancel, since they use later suffix positions.
+The remaining difference is $(u_1-i_1)(f_a-f'_a)\ne0$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small,
+  source/.style={draw=ink,rounded corners=3pt,minimum width=2.75cm,minimum height=.67cm,fill=ink!4},
+  outside/.style={source,draw=accent,fill=accent!5},
+  word/.style={source,fill=white,minimum width=2.55cm}]
+\node[source] (t) at (0,0) {$M_{(X,C),\,0}$};
+\node[outside] (l) at (-4,0) {$M_{(K,C),\,0}$};
+\node[outside] (r) at (4,0) {$M_{(K,C),\,\theta}$};
+\node[word] (a) at (-2,-1.35) {$Y_{(W,A),\,0}$};
+\node[word] (b) at (2,-1.35) {$Y_{(W,B),\,1}$};
+\draw[->,ink,thick] (t) -- (a);
+\draw[->,ink,thick] (t) -- (b);
+\draw[->,accent,thick] (l) -- (a);
+\draw[->,accent,thick] (r) -- (b);
+\node[ink,above=2pt] at (t.north) {common target};
+\node[accent,above=2pt] at (l.north) {outside input};
+\node[accent,above=2pt] at (r.north) {outside input};
+\end{tikzpicture}
+\caption{Two selected parent dependencies for each word when $d=2$, $r=(2,0)$ and $\beta=0$.
+The two suffix letters $A,B$ have field values $0,1$. The target has first role $X=1$.
+The outside inputs with first role $K=1+\theta$ occur at distinct addresses $(K-X)A=0$ and $(K-X)B=\theta$.}
+\label{fig:example}
+\end{figure}
+
+For $d=2$ the shift is just $sf$. The receiver in Figure~\ref{fig:example} uses address $-sf$ for each suffix letter $f$.
+This leaves all inputs with first role $s$ at address zero, but moves each input with first role $u_1\ne s$ to $(u_1-s)f$.
+Equation~\eqref{eq:inject} gives the same separation for arbitrarily long suffixes.
+
+\subsection{The converse for every power}\label{sec:induction}
+
+A view at $(r,\beta)$ consists of the observed words and side sources just specified. It is feasible at a target value if the whole view extends to one supported input and output tuple with that value. We keep the target fixed even when a receiver will eventually request only a part of it.
+
+\begin{theorem}[Information cost of feasible views]\label{thm:kernel}
+Let the source vectors be independent and finite. Given the whole source tuple $\cM$, draw the words independently from arbitrary finite kernels on their indicated parents.
+Write $i(r)=(i(r_1),\ldots,i(r_d))$.
+For each $(r,\beta)$ there exists a kernel from $M_{i(r),\beta}$ to a view $T_{r,\beta}$ supported on feasible views for that target, with
+\begin{equation}\label{eq:power}
+ \sum_{r,\beta} I(M_{i(r),\beta};T_{r,\beta})
+    \ \le\ \sum_{e,p} w(e) I(\cM;Y_{e,p}).
+\end{equation}
+The kernels need not realize the joint law of the original observations.
+\end{theorem}
+
+\begin{proof}
+There are no alphabet bounds in the induction. For $d=1$ the shift is zero and Lemma~\ref{lem:local} applies at each address.
+For $d>1$ fix a suffix $f$ and address $p$.
+For each first role $s$ form the vector
+\[
+        Z_s=\big(M_{(s,l),\,p+\Phi_{d-1}(l,f)+s\widehat f}\big)_{l\in P(f)} .
+\]
+The four vectors comprise disjoint groups of independent sources.
+By~\eqref{eq:shift}, the words $Y_{(z,f),p}$ for the four choices of $z$ are draws of the four kernels in Lemma~\ref{lem:local} with these vectors as inputs.
+Their conditional law factors given the four vectors, since it already factors given $\cM$ and uses no further inputs.
+Each word therefore has the same information about the four vectors as about $\cM$.
+
+Apply~\eqref{eq:local} in each such copy, multiply by $w(f)$ and sum over $f,p$.
+The total on the right of~\eqref{eq:local} becomes the right side of~\eqref{eq:power}.
+Fix a first test $r_1$ with target $s=i(r_1)$. Its contribution on the other side is
+\begin{equation}\label{eq:inner}
+                 \sum_{f,p} w(f) I(Z_s;T_{r_1,f,p}),
+\end{equation}
+where $Z_s$ depends on $f,p$.
+
+\head{Making a smaller instance}
+Retain the sources with first role $s$, erase that role from their names and keep $G$ unchanged.
+At suffix letter $f$ and address $q=p+s\widehat f$ use the kernel from $Z_s$ to $T_{r_1,f,p}$ supplied by the lemma.
+Its parents are exactly those prescribed at power $d-1$ by~\eqref{eq:shift}.
+For fixed $f$ the change from $p$ to $q$ is a translation.
+Draw these new words independently conditional on the retained sources.
+Then~\eqref{eq:inner} is the right side of~\eqref{eq:power} for this smaller instance. Indeed, the new word is conditionally independent of the remaining retained sources given $Z_s$.
+The new words can include whole side vectors, which explains why the theorem imposes no alphabet bounds.
+
+\head{Lifting a view}
+Apply the induction hypothesis to the smaller instance. For each suffix receiver it gives a kernel supported on feasible suffix views. Their total information cost is at most~\eqref{eq:inner}.
+We show how to turn each such view into an original view by a deterministic map that uses only the view. This last restriction ensures that the information cost cannot increase.
+
+Fix a suffix receiver with target $M_{(s,l_0),\beta}$ and one of its feasible views at a given target value. Choose a witnessing assignment to the retained sources and a supported draw of the new words. These witnesses will only certify feasibility.
+For each observed $f$ the suffix receiver uses one address
+\[
+ q=\beta-\Phi_{d-1}(l_0,f),\qquad
+ p=q-s\widehat f=\beta-\Phi_d((s,l_0),(z,f)).
+\]
+This $p$ works for every $z\in O_{r_1}$.
+One draw of the new view supplies all these outer words together and the side vectors $Z_t$ for $t\in D_{r_1}$.
+Feasibility in Lemma~\ref{lem:local} supplies values of all other first-role inputs explaining this view with $Z_s$ fixed.
+
+Consider two different suffixes. A conflict in their explanations would have to concern the same outside role string $u$ and the same address.
+That address is $\beta$ plus~\eqref{eq:inject} with $i=(s,l_0)$, so it differs for different suffixes.
+Distinct role strings already denote distinct sources. Thus all outside values chosen for this receiver extend to one full input, by independence and full support on the individual alphabets.
+The specified word draws are jointly supported by the parent restrictions and conditional independence. All unspecified draws can be filled in afterwards.
+
+The supplied vectors $Z_t$ give exactly the side data in~\eqref{eq:side} for $k=1$.
+For $k>1$ the two first roles agree, so the terms $s\widehat f$ in~\eqref{eq:shift} cancel and the suffix receiver already has those side inputs.
+Consequently one obtains the whole original view just by unpacking the observed new words, adjoining the suffix side data and deleting duplicates. The witnesses prove that duplicates agree and that the result is feasible. No unobserved source is an input to this map.
+The completion can be chosen separately for each receiver.
+By data processing the cost of the resulting kernels for this first test is at most~\eqref{eq:inner}. Summing over the six first tests proves~\eqref{eq:power}.
+\end{proof}
+
+\head{A consequence for partial demands}
+Suppose an exact receiver at $(r,\beta)$ is also given $D$, a fixed function of its target vector $M_{i(r),\beta}$, and is required to recover a function $U$ of that vector.
+Write $M_*$ for this target and $T_*$ for the view from the theorem. The joint law of $U,D$ is unchanged and the original decoder is correct on every feasible view with the true $D$. Hence
+\begin{equation}\label{eq:partial}
+ I(M_*;T_*)= I(D;T_*)+I(M_*;T_*\mid D)
+      \ \ge\ I(U;T_*\mid D)=H(U\mid D).
+\end{equation}
+The additional data $D$ are supplied locally at the receiver and are \emph{excluded} from the information cost of the view.
+This is why we kept the whole vector fixed in the induction.
+
+When the whole target is demanded and $D$ is constant, each summand in~\eqref{eq:power} is the target entropy. Put $a_z=c_z$ or $a_z=\gamma_z$, write $a(e)=\prod_k a_{e_k}$, and let $P=\sum_z w_z a_z$, respectively 95 or 94.
+For a deterministic zero-error code the right side of~\eqref{eq:power} is at most $n|G|P^d$. Thus
+\[
+    \sum_{i,\beta} t(i)r_{i,\beta}\le |G|P^d,
+    \qquad \sum_{i,\beta} t(i)b(i)=|G|96^d .
+\]
+The inequality holds at every block length and persists in the closure.
+
+\subsection{The vanishing-error box}\label{sec:box}
+
+\head{Local computation of composed words}
+For each fixed $d,m$ and either capacity choice we construct a code with $nb(i)$ bits at each source, word lengths at most $na(e)+O(n^{2/3})$, and joint error tending to zero.
+The case $d=1$ is \secref{sec:field} at each address. For larger $d$ use the inner code of parameter $nb_s$ on the sources with first role $s$.
+For each $f,p$, take the inner word at $f,p+s\widehat f$ for each such role.
+Its length is at most $nb_s a(f)+O(n^{2/3})$.
+Choose an integer $N_f=na(f)+O(n^{2/3})$, rounding up so that the inner words fit in $N_f b_s$ bits for all roles and addresses.
+Pad them to those lengths, permute each string alphabet, and use the resulting four strings as inputs of the base code of parameter $N_f$.
+Its word $z$ has length at most
+\[
+              N_f a_z+O(N_f^{2/3})=n a_z a(f)+O(n^{2/3}).
+\]
+Equation~\eqref{eq:shift} ensures that the encoder for $(z,f),p$ can compute every inner word it needs directly from its own parents.
+This is a computation at a single vertex, so the recursion adds no edges.
+
+For each observed $f$ the receiver can compute every side input of the outer test from~\eqref{eq:side} with $k=1$, including the prescribed padding and permutation.
+Outer decoding and inversion of the permutations give the required inner words.
+The terms with $k>1$ supply the inner side inputs, as in the converse.
+Hence joint success of the constituent codes implies joint success of the composed code.
+
+\head{Nonuniform inner words}
+Choose one independent uniform permutation for each $(f,p,s)$, shared by all encoders and decoders using that input.
+For any fixed tuple of inner words, the four permuted inputs to each copy are independent and uniform. Its mean error is therefore the base code's joint error at $N_f$, which tends to zero.
+Add the failure probabilities over the finitely many copies and inner codes.
+For fixed $d,m$ the sum tends to zero, and fixed permutations attaining at most this mean exist.
+All capacities are positive, so a physical block of $n+O(n^{2/3})$ uses suffices simultaneously for every edge. In the integer construction the overhead can be omitted.
+The codes selected by averaging need no shared randomness during transmission. We make no efficiency claim about finding the tables.
+
+\head{A matching cut for each source}
+Given $M_{i,\beta}$, choose a receiver coordinatewise by the rule
+\[
+                C\mapsto 1,\qquad X\mapsto 2,\qquad
+                Y\mapsto 3,\qquad K\mapsto 4 .
+\]
+In each selected test the unique observed letter having that target as a parent is $W$.
+Consequently the only observed word that can depend on the specified source is
+$Y_{W^d,\,\beta-\Phi_d(i,W^d)}$.
+The source is absent from the side data.
+Fixing all other inputs, the entire dependence on this source passes through its single capacity-$b(i)$ edge to that word's encoder.
+Cut counting as in Proposition~\ref{prop:cut} gives $r_{i,\beta}\le b(i)$ even at fixed asymptotic error $\ep<1$.
+Together with achievability this proves
+\[
+                         \Rv=\mathcal R_\ep=\prod_{i,\beta}[0,b(i)].
+\]
+
+\head{Exact codes compose without padding}
+For either row of \secref{sec:baseexact} and any multiple $n$ of $n_0^d$, there is a binary linear zero-error code with source lengths $n\alpha^d b(i)$ and word lengths $n a(e)$.
+For $d=1$ repeat the indicated code. Inductively, for first role $s$ use the inner code at length $n\alpha b_s$. This is a multiple of $n_0^{d-1}$ because $n_0\alpha b_s$ is integral.
+The inner word for $f$ then has length $n\alpha b_s a(f)$, precisely the input length for role $s$ in the outer code of length $n a(f)$.
+The latter length is a multiple of $n_0$ since $n_0 a_z$ is integral for every $z$.
+The address and side-input rules are the same as above. Every input works, so no permutation is needed, and composition preserves binary linearity.
+
+\subsection{One message per request}\label{sec:objectives}
+
+We now prove Theorem~\ref{thm:power}. Use the tighter capacities and $m=d-1$. Set
+\[
+       B=12^d,\qquad h_i=b(i)/B=2^{|\{k:i_k=C\}|}.
+\]
+Write $\mathcal D_i=\{r:i(r)=i\}$, so $|\mathcal D_i|=t(i)$.
+For each old source $(i,\beta)$ form a group
+\[
+       M_{i,\beta}=(U_{r,\beta}:r\in\mathcal D_i),\qquad
+       U_{r,\beta}=(U_{r,\beta,1},\ldots,U_{r,\beta,h_i}).
+\]
+Each component $U_{r,\beta,j}$ is an independent message at a distinct source with its own distinct sink. Thus there are
+\begin{equation}\label{eq:k}
+          k=|G|\sum_i t(i)h_i=4^{d-1}(96/12)^d=32^d/4
+\end{equation}
+unicast pairs. For instance, at $d=1$ four messages replace $C$ (two per request), two replace $K$, and one each replaces $X$ and $Y$.
+
+\head{Edges}
+Keep the parent rule for each word with the entire group in place of each parent. Each component has its own unit edge to the word encoder.
+Give the word edge and each of its copies capacity $\gamma(e)/B$.
+The $h_i$ sinks for $r,\beta$ receive the old observations, including all components of every side group in~\eqref{eq:side}.
+They also receive the components of
+\[
+                 D_{r,\beta}=(U_{r',\beta}: r'\in\mathcal D_i,\ r'\ne r)
+\]
+from their own group. All side components arrive by direct unit edges. No sink receives its requested message directly, and all paths have length at most three.
+
+\head{Achievability}
+Give each component $nB$ independent uniform bits.
+Use the bitwise sum of the vectors $U_{r,\beta}$ in each group as the old input, of length $nB h_i=nb(i)$.
+These sums are independent uniform strings, and every encoder and every reader of an old side source can compute its required sums.
+Each sink recovers the sum for its own group by the old decoder, subtracts the other vectors and reads its component.
+The code of \secref{sec:box} fits in $B(n+O(n^{2/3}))$ uses, with joint error tending to zero.
+For a common-rate upper bound, take the role string $X^d$. Its sole request observes just the all-$W$ word and side data independent of the target. All target dependence passes through one unit input edge. Thus $\Cv=C_\ep=1$ and $S_{\van}\ge k$.
+We do not need individual unit cuts for every receiver.
+
+\head{Converse}
+Consider any zero-error code. A word encoder can mix its individual inputs arbitrarily.
+Giving the sinks the full side components and the full observed words only helps, since each original edge to a sink is a function of the corresponding data.
+All $h_i$ component decoders for the same $r,\beta$ can now be run on the same view with $D_{r,\beta}$, recovering the whole vector $U_{r,\beta}$.
+Apply Theorem~\ref{thm:kernel} with the groups as independent source vectors. By~\eqref{eq:partial} each summand pays at least
+\[
+      H(U_{r,\beta}\mid D_{r,\beta})=\sum_{j=1}^{h_i}H(U_{r,\beta,j}).
+\]
+This holds even for unequal alphabet sizes and uses no additive structure of the code.
+Summing and dividing by the actual block length bounds the entire sum rate by
+\begin{equation}\label{eq:unicsum}
+     S_0\le |G|\sum_e w(e)\gamma(e)/B
+              =|G|94^d/B=k(47/48)^d .
+\end{equation}
+\head{Attaining the bound}
+Use the exact construction of \secref{sec:box} with $n=4^d$ and $\alpha=47/48$. Give every component $nB\alpha^d=47^d$ bits and again take the bitwise sum of the vectors in its group.
+This produces the required $n\alpha^d b(i)$ bits. At physical length $nB=48^d$ every word fits, and every sink decodes exactly by linear operations.
+Repeating this code and applying~\eqref{eq:unicsum} proves $C_0=S_0/k=(47/48)^d$.
+
+\head{Unit edges at depth three}
+Round each word capacity $\gamma(e)/B$ up to an integer $b$.
+Replace its encoder and head by $b$ private encoder--head pairs, each with the same parents and observing sinks and with unit edges throughout.
+Each encoder can recompute the original word and send one part of it. Conversely, for the information bound we group the $b$ transmitted words into one, since their parents are identical.
+This construction gives a simple graph, keeps depth three, and increases the sum bound by at most
+\[
+        |G|\sum_e w(e)=|G|5^d=k(5/8)^d .
+\]
+Both codes still work, giving $\Cv\ge1$ and $C_0\ge(47/48)^d$. The single input edge of the preceding cut has been duplicated, so we use only this lower bound. This proves Theorem~\ref{thm:power}.
+
+If exact normalization is desired, one can dedicate a single pair to a direct unit edge. Remove its original demand and fix its input to a constant with conditional error at most the mean at each length. All other vertices can hardwire its contributions. In the converse reinsert that component as a constant, and charge at most one for the direct pair. This fits the displayed rounding allowance since the all-$W$ capacity $2^d$ was already integral. Choose the pair at $X^d$ so that other tests still use the all-$W$ word. For zero error the same restriction preserves the linear code by fixing the removed input to zero. The number of pairs and depth are unchanged.
+
+\head{Other numbers of pairs and terminal cuts}
+The polynomial lower bounds hold for every sufficiently large number $k'$ of pairs.
+Take the smallest power with $k\ge k'$, so $k<32k'$. Keep any $k'$ pairs and fix all other messages by averaging, removing their demands.
+A zero-error code for the restriction extends by constant messages to the original graph, so its sum rate is at most the same upper bound as before. The retained vanishing-error rates still reach one each. Thus both ratio lower bounds lose at most a factor $k/k'<32$ relative to the bounds at that power.
+Returning to the full rational family, one may also append a fresh unit edge after every original sink and move its demand to the new endpoint. This gives depth four and $S_{\van}=k$ while preserving both zero-error optima, since the linear code fits the new edges.
+
+\subsection{Comparisons with repeated demands}\label{sec:repeated}
+
+With repeated demands, the original integer budgets give simple normalization without rounding. Split each old source into $b(i)$ independent unit sources at distinct vertices, demanding every part at each of its old sinks. Replace each source edge by one unit edge per part. Group the parts in the converse. The cut in \secref{sec:box} still bounds each part by one. The nominal weighted sum is $|G|96^d$, and at equal rate the same weights give
+\begin{equation}\label{eq:common}
+ k=|G|60^d=240^d/4,\qquad \Cv=C_\ep=1,\qquad C_0=(95/96)^d .
+\end{equation}
+The upper bound follows from the weights. For equality use the exact code of \secref{sec:box} at length $96^d$, a multiple of $8^d$, giving each part $95^d$ bits.
+For unit edges replace each capacity-$b$ edge by $b$ two-edge paths through private vertices. Grouping the path words and, in the reverse direction, forwarding disjoint parts simulate the two networks. This preserves the cuts and regions but can increase depth.
+
+One can reduce the source count further with rational capacities. Before splitting, group the old sources by the number $a$ of occurrences of $C$.
+Role $C$ contributes 48 to the weighted budget and all other roles together contribute 48. Class $a$ has mass $|G|\binom da48^d$.
+Keep a heaviest class and fix all removed inputs by averaging as above.
+All surviving budgets equal $B'=12^d2^a$. Use~\eqref{eq:tight} and divide all capacities by $B'$.
+A block of length $n$ before division fits in $B'n$ uses afterwards, and the single-word cuts scale by the same factor.
+The retained mass is at least $|G|96^d/(d+1)$, whereas the converse before division is $|G|94^d$ even with the removed sources constant. Thus at most $16^d/4$ sources suffice for $\Cv=C_\ep=1$ and $0<C_0\le(d+1)(47/48)^d$.
+
+For completeness, an unweighted sum gap also follows directly on a restriction of the integer example. Among its split sources let class $j$ consist of strings having $j$ entries in $\{C,K\}$.
+Each coefficient in this class is $2^j$ and the class mass is $|G|\binom dj72^j24^{d-j}$. Keep a class of maximum mass and fix the others. If $N$ parts survive, their vanishing-error sum optimum is $N$, while $2^j S_0\le |G|95^d$ and $2^j N\ge |G|96^d/(d+1)$.
+The unicast construction avoids this class restriction altogether.
+
+\section{An exact common rate on a four-source network}\label{sec:four}
+
+For the cooperation problem we can dispense with the product construction.
+The following graph combines the two point labels with their evaluations and asks one sink to recover three messages.
+This change makes the zero-error bound tight in two equal-rate examples.
+
+\head{The graph}
+The four source budgets in order $(C,X,Y,K)$ are $(c,x,x,k)$, with parameters local to this construction.
+The encoders $p,q,o$ in Table~\ref{tab:four} each send one word to a new head, which has one outgoing edge to each sink observing the word.
+The edges out of a head have the capacity of the word. Every source edge, whether to an encoder or directly to a sink, has the corresponding source budget.
+Encoder $o$ also sends $V$ directly to $T_C$ at capacity $v$ and $L$ directly to $T$ at capacity $\ell$.
+Omit $L$ if $\ell=0$. In particular $V$ may depend on $C$ here, unlike the letter with the same name in Table~\ref{tab:base}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}[t]{@{}cccc@{}}
+\toprule
+Encoder & Parents & Word & Capacity\\
+\midrule
+$p$ & $C,X$ & $A$ & $a$\\
+$q$ & $C,Y$ & $B$ & $b$\\
+$o$ & $C,X,Y,K$ & $W$ & $w$\\
+\bottomrule
+\end{tabular}\hspace{2.0em}
+\begin{tabular}[t]{@{}ccc@{}}
+\toprule
+Sink & Observations & Demand\\
+\midrule
+$T$   & $A,B,L$ & $C,X,Y$\\
+$T_X$ & $W,C,Y$ & $X$\\
+$T_Y$ & $W,C,X$ & $Y$\\
+$T_C$ & $W,V,K$ & $C$\\
+$T_A$ & $W,A$ & $K$\\
+$T_B$ & $W,B$ & $K$\\
+\bottomrule
+\end{tabular}
+\caption{The four-source graph. The optional cooperation edge is $o\to q$.}
+\label{tab:four}
+\end{table}
+
+There are $4+6+6=16$ vertices and, omitting $L$, $8+3+(2+3+3+3+2+2)=26$ edges.
+We call the graph without $o\to q$ the \emph{deleted graph}, retaining every ordinary edge, including $L$ when present.
+
+\begin{lemma}\label{lem:four}
+On the deleted graph every zero-error code satisfies
+\begin{equation}\label{eq:four}
+                  2(r_C+r_X+r_Y+r_K)\le a+b+2w+v+\ell .
+\end{equation}
+The individual rates under all three reliability criteria are bounded by their source budgets, even with $o\to q$ present.
+\end{lemma}
+\begin{proof}
+For the individual cuts fix all other messages and use the edge into $o$ from each respective source.
+Take the sinks $T_C,T_X,T_Y,T_A$, in that order.
+For example, $A$ is independent of $K$, so all dependence on $K$ at $T_A$ must pass through the input to $o$.
+Any route using the new edge to $q$ has already reached $o$, so the four cuts persist.
+
+Here and in the remaining converses divide all entropies and mutual informations by $n$.
+On deletion write $M=(C,X,Y)$.
+Keep $(C,W,K)$ and draw $X',Y'$ independently conditional on that triple, preserving the two conditional marginals.
+Compute $A',B'$ and $L'$ on the resulting input, with $K$ unchanged.
+The sink $T$ sees no retained $W$ and must recover $M'=(C,X',Y')$ from the recomputed words.
+Thus $H(M'\mid A',B',W,K)\le H(L')\le\ell$.
+In the original law $C,W,K$ and either point determine the other by the point sinks.
+Hence $H(X\mid C,W,K)=H(Y\mid C,W,K)=H(X,Y\mid C,W,K)$.
+Independence after resampling and preservation of the two marginals give
+\[
+\begin{aligned}
+ 2H(M\mid W,K)-H(C\mid W,K)
+    &= H(M'\mid W,K)\\
+    &\le H(A\mid W,K)+H(B\mid W,K)+\ell .
+\end{aligned}
+\]
+This step uses only the alphabet bound for $L'$. Its distribution may have changed.
+
+Since $M\perp K$ and $W$ is a function of $M,K$, we have $H(M\mid W,K)=H(M)-H(W\mid K)$.
+Expand $H(A\mid W,K)=H(A\mid K)+H(W\mid A,K)-H(W\mid K)$ and likewise for $B$.
+The two copies of $H(W\mid K)$ cancel, leaving
+\[
+  2H(M)\le a+b+H(W\mid A,K)+H(W\mid B,K)+H(C\mid W,K)+\ell .
+\]
+The $C$ term is at most $v$ by $T_C$. For $P=A,B$ the corresponding key sink decodes $K$ from $P,W$, and $P\perp K$ on deletion. Thus
+$H(W\mid P,K)=H(W\mid P)-H(K)\le w-H(K)$.
+Substitution gives~\eqref{eq:four}.
+\end{proof}
+
+\subsection{A matching binary linear code}\label{sec:linear}
+
+To attain equality in~\eqref{eq:four} we will use two different parts of $C$ to convey the \emph{same} part of $K$ to the two key sinks.
+This allows $T_C$, which knows $K$, to recover both parts of $C$.
+Put
+\[
+\begin{aligned}
+ R&=(a+b+2w+v+\ell)/8, &s&=w-2R, &\tau&=R-v-2s,\\
+ p_0&=a-R-\tau-s, &q_0&=b-R-\tau-s, &z&=R-\tau-s .
+\end{aligned}
+\]
+Then $p_0+q_0+\ell=v$ by the definition of $R$.
+
+\begin{lemma}\label{lem:match}
+If the displayed lengths are nonnegative and every source budget is at least $R$, the deleted zero-error common capacity equals $R$.
+\end{lemma}
+\begin{proof}
+Measure binary string lengths per use. Give $X,Y$ length $R$ and split
+\[
+ \begin{array}{ccl}
+ C=(D,P,Q,U,V_1,L_1) &\text{with lengths}&(\tau,s,s,p_0,q_0,\ell),\\
+ K=(K_d,K_s,K_z)     &\text{with lengths}&(\tau,s,z).
+ \end{array}
+\]
+Both totals equal $R$. With $\oplus$ denoting bitwise addition modulo two, send
+\[
+\begin{aligned}
+ A&=(X,D,P,U),\qquad B=(Y,D,Q,V_1),\\
+ V&=(U,V_1,L_1),\qquad L=L_1,\\
+ W&=(X\oplus Y,\ D\oplus K_d,\ P\oplus K_s,\ Q\oplus K_s,\ K_z).
+\end{aligned}
+\]
+The length of $W$ is $R+\tau+2s+z=2R+s=w$. The other lengths are $a,b,v,\ell$ by construction.
+Sink $T$ reads both points and all six pieces of $C$. Each point sink uses the other point to undo the first sum in $W$.
+Sink $T_C$ uses $K$ to obtain $D,P,Q$ and reads the rest from $V$.
+Each key sink knows $D$ and one of $P,Q$ from its own word, so it gets $K_d,K_s$ and reads $K_z$.
+
+For real lengths, multiply each primitive length by $n$ and round down, using the same rounding at every occurrence and identical lengths for $X,Y$.
+Every edge length is a sum of rounded primitive lengths and fits its budget.
+Restrict all four message sets to the smallest of the four sizes if exact equality of block rates is desired. The common rate tends to $R$.
+The reverse inequality is~\eqref{eq:four}.
+\end{proof}
+
+\subsection{Integer capacities on 26 edges}\label{sec:integer}
+
+First use $(c,x,k)=(24,12,12)$ and $(a,b,w,v,\ell)=(26,24,24,21,0)$.
+Take the code of \secref{sec:field} with $X,Y$ appended to $A,B$, respectively.
+The first component $d_0$ of $W$ is unmasked, so $T_X,T_Y$ can decode without $K$.
+This gives the full corner with vanishing error.
+Equation~\eqref{eq:four} bounds the zero-error sum by $119/2$ against a nominal sum of 60, and the zero-error multiplier of the nominal vector by $119/120$.
+
+Now give all four sources budget 24 and take
+\[
+                        (a,b,w,v,\ell)=(38,36,48,21,0).
+\]
+Split $X,Y,K$ into halves. Use the preceding code on $C,X_0,Y_0,K_0$.
+Append $X_1,Y_1$ to $A,B$, respectively, and $(K_1,X_1\oplus Y_1)$ to $W$.
+Each point sink knows the other point's supplement, and both key sinks see $K_1$.
+This achieves all four budgets with vanishing error.
+For Lemma~\ref{lem:match} the lengths in units of an eighth of a bit per use are
+\[
+        8(R,s,\tau,z,p_0,q_0,\ell)=(191,2,19,170,92,76,0).
+\]
+They give a zero-error code already at block length eight.
+Combining the two codes with Lemma~\ref{lem:four} gives
+\[
+                         \Cv=24,\qquad C_0=\frac{191}{8}.
+\]
+
+\section{One bit of cooperation for four sources}\label{sec:ternary}
+
+A single choice for an entire block can control many local ambiguities if the two choices exchange the ambiguous and unambiguous positions.
+We realize this idea by two families of affine subspaces over $\F_3$.
+At a coordinate the decoder will know two cosets containing the true vector.
+Their intersection will be a point or a line with three points.
+Switching the half of the column index will interchange these two cases, regardless of the row.
+
+\subsection{A cyclic array over a ternary quotient}\label{sec:array}
+
+A row and a column each have 14 cells. If the array uses $m_0$ distinct labels, describing one label instead of two independent point indices saves $2\log 14-\log m_0$ bits. The intersection of the two cosets will cost at most half a trit per coordinate after the binary choice.
+We therefore need $m_0<14^2/\sqrt{3}$. The following 112-label construction meets this constraint while keeping all rows and columns injective.
+
+Put $\cI=\{0,1\}\times\mathbb Z/7\mathbb Z$ and call the first entry of a point its half.
+For $i,j\in\cI$ write $i_1,j_1$ for the halves.
+
+\begin{lemma}\label{lem:array}
+There is an array $g_{ij}$ in $\cE=\F_3^{41}$ with 112 distinct values and no repetition within any row or column.
+Each row $i$ lies in a coset of an eight-dimensional space $R_i$, each column $j$ in a coset of an eight-dimensional space $S_j$, and
+\begin{equation}\label{eq:dim}
+                \dim(R_i\cap S_j)=\1_{\{i_1=j_1\}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First label the cells. All arithmetic within a seven-by-seven square is modulo seven.
+In each diagonal square $z=0,1$ use a fresh label for each orbit of
+\[
+             (a,b)\longmapsto (a+\alpha_z t',\,b+(\alpha_z-2)t'),
+             \qquad t'=b-a,\qquad (\alpha_0,\alpha_1)=(3,4).
+\]
+This map negates $t'$ and is an involution with seven fixed points.
+Both coordinates change in every orbit of size two, so its two cells lie in distinct rows and columns.
+In the off-diagonal squares use a common fresh label for the two cells
+\[
+              ((0,a),(1,a+6t'+3)),\qquad ((1,a+3t'),(0,a+t'))
+\]
+for each $(a,t')$, except that for $t'=1$ give the cells separate fresh labels.
+The determinants $6$ and $-2$ are nonzero modulo seven, so the two maps fill their squares once each.
+There are $2\cdot28+49+7=112$ labels, all distinct within each row and column.
+
+Write $I_i,J_j$ for the row and column label sets. In $\F_3^{112}$, with one standard basis vector $e_\alpha$ per label, impose the relations
+\[
+               \sum_{\alpha\in I_i\cap J_j}e_\alpha=0
+               \quad\text{whenever }|I_i\cap J_j|=3 .
+\]
+Let $Q(D)$ be the span of the images of the labels in $D$ in the quotient.
+Table~\ref{tab:rank} gives the finite rank calculation.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Halves & Cells & $|I_i\cap J_j|$ & $r(I_i\cup J_j)$ & $\dim(Q(I_i)\cap Q(J_j))$\\
+\midrule
+Opposite & 98 & 1 & 87 & 1\\
+Same     & 28 & 2 & 86 & 2\\
+Same     & 70 & 3 & 86 & 2\\
+\bottomrule
+\end{tabular}
+\caption{Ranks over $\F_3$. Here $r(D)$ is the rank of the relation rows augmented by the unit rows for $D$.
+The unaugmented rank is 70 and every individual row or column has augmented rank 79.}
+\label{tab:rank}
+\end{table}
+
+For reproducibility, form the 70 relation rows as indicator vectors of the three-element intersections and reduce modulo three.
+Scan columns in order, using the first nonzero entry in a remaining row as pivot, multiplying the pivot row by that entry and subtracting multiples to clear the column.
+There are 70 pivots. Reduction of the 112 unit vectors by these pivots gives 112 distinct remainders.
+Appending the indicated unit rows and continuing elimination gives $r(D)$.
+Thus every $Q(I_i),Q(J_j)$ has dimension nine, and the last column is
+$r(I_i)+r(J_j)-r(I_i\cup J_j)-70$.
+These finite computations are included in \texttt{verify.py}, which also checks the direction spaces directly.
+
+The coordinate sum descends to the quotient, since each relation has sum three.
+Every label image has sum one. Subtract a single fixed image from all images to get the array $g_{ij}$ in the kernel of the sum, of dimension $112-70-1=41$.
+Take $R_i,S_j$ to be the intersections of $Q(I_i),Q(J_j)$ with this kernel.
+They are the respective direction spaces since differences of label images span the sum-zero subspace of each span.
+Each common span in Table~\ref{tab:rank} contains the cell image of sum one.
+Passing to directions therefore lowers every listed intersection dimension by one, proving~\eqref{eq:dim}.
+\end{proof}
+
+For the rest of the paper fix
+\begin{equation}\label{eq:params}
+\begin{gathered}
+ t=\log 3,\quad x=\log 14,\quad c=41t,\quad u=8t,\quad v=\log112=x+3,\\
+ h=1/2048,\qquad \delta=2x-v-t/2=\tfrac12\log(49/48)>30h .
+\end{gathered}
+\end{equation}
+The last comparison is the integer inequality $49^{1024}>2^{30}\cdot48^{1024}$.
+The slack $h$ pays for short descriptions on ordinary edges in both graphs.
+
+\subsection{The binary choice and the exact rate after deletion}\label{sec:bitfour}
+
+Use Table~\ref{tab:four} with source budgets $(c,x,x,c)$ and
+\[
+          a=b=x+c-u,\qquad w=c+u+h,\qquad \ell=t/2+h
+\]
+and with $v$ as in~\eqref{eq:params}.
+The doubled corner sum $2(2c+2x)$ exceeds the bound in~\eqref{eq:four} by $\delta-3h$, giving strict sum and radial losses at zero error.
+We now attain the corner with vanishing error on deletion and with zero error using one bit on $o\to q$.
+
+\head{Two complementary counts}
+Take $C,K\in\cE^n$ and $X,Y\in\cI^n$.
+For strings let $R_X=\prod_i R_{X_i}$ and $S_Y=\prod_i S_{Y_i}$ denote the coordinatewise product spaces.
+Write $\nu(X,Y)$ for the number of positions in which the two points have the same half, and let $\pi$ switch the half of every point of a string.
+Then $\nu(X,Y)+\nu(X,\pi Y)=n$.
+Encoder $o$ sees the two strings and can choose $e\in\{0,1\}$ so that $\widetilde Y=\pi^eY$ satisfies $\nu(X,\widetilde Y)\le n/2$, taking $e=0$ on ties.
+It sends this one bit to $q$ on the additional edge.
+Without that edge use $e=0$ on all inputs.
+
+Send the words
+\[
+                   A=(X,C+R_X),\qquad
+                   B=(\widetilde Y,C+S_{\widetilde Y}).
+\]
+The quotient classes cost $(c-u)n$ bits each. By~\eqref{eq:dim} their intersection contains exactly $3^{\nu(X,\widetilde Y)}$ vectors, one of them $C$.
+On $L$, encoder $o$ sends the bit $e$ and the index of $C$ in a fixed ordering of the intersection, using a default on overflow.
+Call the pair \emph{admissible} when $\nu(X,\widetilde Y)\le(1/2+h/(2t))n$.
+On admissible pairs the index needs at most $\lceil n(t/2+h/2)\rceil$ bits, leaving room for the flag at large $n$.
+Thus $T$ obtains $C,X,Y$.
+Every pair is admissible with the helper. Without it $\nu(X,Y)$ is binomial with parameters $n,1/2$, so the probability of an inadmissible pair tends to zero.
+
+\head{One description for two candidate sets}
+Let $D=C+g(X,\widetilde Y)$, with the array evaluated coordinatewise.
+Send the sequence of table labels on $V$.
+On $W$ send $D+K$, the bit $e$ and a description of $D$ that works with either one of the two cosets.
+Indeed $A$ determines $D+R_X$ by translating the coset of $C$ by any representative of the indicated row of the array.
+Similarly $B$ determines $D+S_{\widetilde Y}$.
+Each candidate set has $3^{8n}$ members.
+
+For a uniform random function from $\cE^n$ to $4\cdot3^{8n}$ bins the probability that $D$ collides with any other member of either set is at most $2(3^{8n}-1)/(4\cdot3^{8n})<1/2$.
+A list of $100n$ independent functions therefore fails to isolate some triple $(C,X,\widetilde Y)$ with probability at most $2^{(c+2x)n-100n}<1$.
+Fix a successful list. Encoder $o$ can select a function isolating $D$ in both sets and send its index and the bin in $un+O(\log n)$ bits.
+The $hn$ slack covers the overhead and the flag for all sufficiently large $n$.
+
+The key sinks each recover $D$ and subtract it from $D+K$.
+Sink $T_C$ uses $K$ to get $D$ and the labels to subtract the array vector.
+Sink $T_X$ knows $C,Y$ and reads $e$ from $W$.
+It can compute the same column coset as $T_B$ and recover $D$ from the bin.
+Column distinctness now determines $X$ from $D-C$.
+Likewise $T_Y$ uses $C,X$ and the row coset, finds $\widetilde Y$ and undoes the flip.
+These decoders work for every input, independently of admissibility.
+The only possible failure is the overflow at $T$.
+
+\head{Equal rates}
+Increase both point budgets to $c$ and add $c-x$ to each of $a,b,w$.
+In other words the three capacities are now
+\[
+                  a=b=2c-u,\qquad w=2c+u+h-x .
+\]
+Append independent binary supplements of length $\lfloor n(c-x)\rfloor$ to $X,Y$ and respectively to $A,B$.
+Append the bitwise sum of the two supplements to $W$, leaving the flip confined to the original point coordinates.
+This attains the common rate $c$ in the closure under the stated criteria, and the individual cuts of Lemma~\ref{lem:four} are unchanged except for the new budgets.
+
+\begin{theorem}\label{thm:exactfour}
+On this 27-edge graph the common capacities are
+\[
+                  \Cv=c,\qquad C_0=c-\frac{\delta-3h}{8}.
+\]
+Adding a binary word per block on $o\to q$ raises the zero-error common capacity to $c$.
+\end{theorem}
+\begin{proof}
+The right side of~\eqref{eq:four} has increased by $4(c-x)$, the increase in the doubled corner sum.
+Thus the parameter $R$ of Lemma~\ref{lem:match} is exactly $c-(\delta-3h)/8$.
+To check feasibility, use
+$1.5849<t<1.5850$ and $3.8073<x<3.8074$.
+These bounds follow by raising the corresponding inequalities for powers of two to the power $10000$.
+Substitution with $v=x+3$ gives $s>8$, $\tau>40$, $z>15$ and $p_0=q_0=(v-\ell)/2>3$.
+All source budgets exceed $R$. The binary linear code therefore matches the converse on deletion.
+The preceding construction and the individual cuts give the other assertions.
+\end{proof}
+
+\section{One bit for two unicast pairs}\label{sec:unicast}
+
+In the four-source construction several sinks must recover the same message from different data.
+With just two unicast demands the sinks cannot impose these tests separately.
+Instead we combine a description needed at one terminal with data from the opposite source, and give the terminals just enough capacity to force the relevant information through shared internal words.
+The main issue is that one source may mix all its data before sending anything.
+We use the two terminal budgets to show that an internal word $K$ must carry almost a full key near the corner. Here $K$ names a transmitted word. Its entropy and its dependence on the sources must both be derived from the demands.
+
+Retain~\eqref{eq:params} and set
+\[
+ j=c+x,\qquad b_*=3c+2x,\qquad a=x+c-u+t/2+h,\qquad b_0=c-u,\qquad w=c+h .
+\]
+
+\begin{theorem}\label{thm:two}
+The network specified below has 31 vertices and 67 edges, with one demand for each of two independent messages at distinct sinks.
+It achieves $(b_*,b_*)$ with vanishing error. Every zero-error code on this network satisfies
+\begin{equation}\label{eq:sumtwo}
+                r_L+r_R\le 2b_*-\frac{\delta-13h}{23}.
+\end{equation}
+One binary word per block on an additional edge $o\to q$ achieves $(b_*,b_*)$ at zero error for every sufficiently large block length.
+In particular the zero-error common rate drops by at least $(\delta-13h)/46$ upon deletion.
+\end{theorem}
+
+\subsection{All edges}\label{sec:topology}
+
+The two sources hold $S_L,S_R$, requested only at $t_L,t_R$, respectively.
+Call a source edge to a fresh head a \emph{port}, and name it by its word.
+The left ports are $J,N,E$ of capacities $j,c,c$, and the right ports are $Y,P,Q,D$ of capacities $x,j,c,c$.
+Also put a direct edge of capacity $x$ from the left source to $t_L$.
+The head of $J$ sends $C,A$ on two edges of capacities $c,a$ to new heads.
+Thus even in a general code both $C$ and $A$ are functions of $J$.
+
+The left half of Table~\ref{tab:two} creates an encoder in each row and one edge from it to a fresh head.
+The right half creates an encoder in each row and one edge from it directly to the stated terminal.
+A listed parent means an edge from the head of that word to the row's encoder, with the word's capacity.
+There are five exceptions to this parent rule.
+The inputs $L,U_A,U_B,V$ come directly from \emph{encoder} $o$ on edges of capacities $h,u,u,v$, respectively, one to each indicated reader.
+The input $Z_0$ comes from the head of $C$ on an edge of capacity $x$.
+Finally the head of $K$ sends one capacity-$c$ edge to $t_L$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}[t]{@{}cccc@{}}
+\toprule
+Encoder & Parents & Word & Cap.\\
+\midrule
+$q$ & $C,Y$ & $B$ & $b_0$\\
+$o$ & $J,Y,N$ & $W$ & $w$\\
+$f$ & $A,B,Y,L,P$ & $F$ & $j$\\
+$g$ & $W,A,U_A,Q,D$ & $G$ & $c$\\
+$k$ & $G,Q,D$ & $K$ & $c$\\
+$z$ & $G,Q,W,C,V,E$ & $Z$ & $c$\\
+\bottomrule
+\end{tabular}\hspace{1.6em}
+\begin{tabular}[t]{@{}cccc@{}}
+\toprule
+Wire & Parents & Sink & Cap.\\
+\midrule
+$I_J$ & $F,P$ & $t_L$ & $j$\\
+$I_P$ & $F,W,K,Y,Z_0$ & $t_R$ & $j$\\
+$I_Y$ & $W,J,K$ & $t_R$ & $x$\\
+$I_Q$ & $G,D,W,B,Y,U_B$ & $t_R$ & $c$\\
+$I_D$ & $Z,E$ & $t_R$ & $c$\\
+$I_E$ & $Z,D$ & $t_L$ & $c$\\
+\bottomrule
+\end{tabular}
+\caption{Internal and terminal edges in the two-unicast graph. Each parent entry specifies one physical edge. A head may recode its word separately for each outgoing edge.}
+\label{tab:two}
+\end{table}
+
+There are $4+7+2+12+6=31$ vertices and $8+2+30+26+1=67$ edges.
+Both source cuts and both terminal cuts have capacity $b_*$.
+The sole augmentation is the binary edge $o\to q$.
+One may order $o$ before $q$ and both before $f,g$, so the augmented graph remains acyclic.
+The individual cuts give the same upper bound $b_*$ with or without this edge.
+
+\subsection{Two lists with constant index lengths}\label{sec:lists}
+
+We will send $J=(C,X)$ and translate $C$ to $D_0=C+g(X,\widetilde Y)$ as in \secref{sec:bitfour}. Here $D$ itself denotes a port.
+The encoder $f$ must learn $C$ from two quotient classes.
+A different encoder, producing $I_P$, must learn $(C,X)$ from $D_0,\widetilde Y$ and a short function of $C$.
+The second description must be computed without knowing $X$ at the head of $C$.
+
+\begin{lemma}\label{lem:list}
+Put $T_*=2^{20}$. For every sufficiently large $n$ there are two fixed functions on $\cE^n$ with the following properties.
+\begin{enumerate}
+\item A function $\mathsf H$ of $\lfloor n(t/2+h)\rfloor$ output bits leaves fewer than $T_*$ candidates in each bin on every intersection of row and column cosets for an admissible pair.
+\item A function $Z_+$ of $\lfloor n(x+h/4)\rfloor$ output bits leaves fewer than $T_*$ candidate pairs $(C,X)$ per bin of $Z_+(C)$, for each fixed $D_0,\widetilde Y$ subject to $D_0=C+g(X,\widetilde Y)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first sets have size at most $2^{n(t/2+h/2)}$ by admissibility.
+Every nonempty intersection is specified by a point pair and one representative $C$ in it, which determines both cosets.
+For the second family there are $14^n$ possible $X$ and they yield different $C$ by column distinctness.
+Consequently hashing $C$ suffices in both cases. Each family has at most $2^{(c+2x)n}$ sets.
+
+For a set of size at most $2^{ns}$ use a uniform random function to $\lfloor nr\rfloor$ bits.
+Choosing $T_*$ distinct elements and requiring all but the first to share its bin gives a failure probability at most
+\[
+                 2^{nsT_*-(nr-1)(T_*-1)}.
+\]
+In both applications $r-s\ge h/4$, $r<5$ and $T_*h/4=128$.
+The base-two logarithm of the combined union bound is at most
+$1+n(c+2x+5-128)+T_*<0$ for $n\ge2^{17}$.
+Fix functions that work for every set, and order each list lexicographically.
+\end{proof}
+
+\subsection{A code at the full corner}\label{sec:twocode}
+
+For this code take each message alphabet to be the product of its port alphabets, including the direct word on the left.
+Use $\cI^n$ at rate $x$, $\cE^n$ at rate $c$ and their product at rate $j$.
+This gives each source exactly $2^{nb_*}$ possibilities.
+Use addition in $\cE^n$ and, on the point component, in $(\mathbb Z/14\mathbb Z)^n$ via a fixed bijection.
+The heads forward the indicated copies unchanged.
+
+\head{Descriptions from the two sources}
+Write $J=(C,X)$.
+Use the bit $e$ and $\widetilde Y$ of \secref{sec:bitfour}, with $e=0$ on deletion.
+The head of $J$ sends $C$ and $A=(X,C+R_X,\mathsf H(C))$.
+Encoder $q$ sends $B=C+S_{\widetilde Y}$.
+The head of $C$ supplies the first $\lfloor nx\rfloor$ bits $Z_0$ of $Z_+(C)$.
+Write $Z_{\rm tail}$ for the remaining bits.
+
+Encoder $o$ knows $J,Y,N$ and can compute both lists in Lemma~\ref{lem:list}.
+Write $i_1,i_2$ for the 20-bit indices of the true candidates in their respective bins.
+Use a default if the first list overflows on an inadmissible pair.
+Send
+\[
+       L=(e,i_1),\qquad W=(D_0+N,e,Z_{\rm tail},i_2).
+\]
+The overhead is 21 bits on $L$ and at most $22+nh/4$ bits beyond the masked vector on $W$.
+These fit in $nh$ bits for all sufficiently large $n$.
+The flag on $L$ lets $f$ obtain $\widetilde Y$ from $Y$ and interpret the column coset.
+No choice of hashing function is sent.
+
+\head{Three ways to recover the mask}
+On $U_A,U_B$ the encoder $o$ sends the $8n$ ternary coordinates of $D_0$ in its row and column cosets, respectively, using fixed representatives and bases.
+On $V$ send the label sequence.
+As in \secref{sec:bitfour}, $A$ determines the row coset of $D_0$ and $B,Y,e$ determine its column coset.
+The vector $C$ and the labels also determine $D_0$.
+Thus each of
+\[
+                      (W,A,U_A),\qquad (W,B,Y,U_B),\qquad (W,C,V)
+\]
+determines $N$ exactly.
+
+\head{Delivery to the two sinks}
+Using the first list, $f$ reconstructs $\widehat J$ and sends $F=\widehat J+P$.
+The encoder of $I_J$ subtracts $P$.
+The encoder $g$ uses the row description to send $G=N+Q+D$, and $k$ sends $K=G-Q-D=N$.
+The encoder of $I_Q$ recovers $N$ from the column description and sends $G-D-N=Q$.
+Encoder $z$ uses the labels to send $Z=G-Q-N+E=D+E$.
+Consequently $I_D=Z-E=D$ and $I_E=Z-D=E$.
+
+Finally, $W,K$ give $D_0$.
+With $J$ this determines $\widetilde Y$ by row distinctness, so the encoder of $I_Y$ can undo the flip and send $Y$.
+With $Y,Z_0$ the encoder of $I_P$ has $\widetilde Y$, the complete hash $Z_+(C)$ and the second index via $W$.
+It recovers the true $J$ from the second list and sends $F-J$.
+All terminal inputs therefore have the intended values when $\widehat J=J$.
+The pair is admissible with probability tending to one on deletion and with probability one with the helper. On this event the first reconstruction is exact.
+This proves the two achievability assertions of Theorem~\ref{thm:two}.
+
+\subsection{What the terminal budgets force}\label{sec:force}
+
+Fix any zero-error code on the deleted graph.
+All letters now denote the actual words of the code.
+In particular $J$ need not contain a separately encoded point, and $K$ need not equal $N$.
+As in \secref{sec:four}, entropies and mutual informations are normalized by $n$.
+Define the deficits and two useful tuples by
+\[
+ \Delta_s=b_*-H(S_s)\quad(s=L,R),\qquad
+ \Delta=\Delta_L+\Delta_R,\qquad M=(J,Y),\qquad B^+=(B,Y).
+\]
+We will lower-bound $\Delta$. Until \secref{sec:lift} we work only with the independent source law.
+For clarity, write $U$ for the direct left word. It is useful to keep $\Delta_L$ and $\Delta_R$ separate. For example, the information carried to the right by $K$ about a right port is limited by how much room the \emph{left} terminal has beyond its own message.
+The two ends have the following budgets.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Side & Source outputs & Terminal inputs & Budget at either end\\
+\midrule
+Left & $J,N,E,U$ & $I_J,K,I_E,U$ & $j+2c+x$\\
+Right & $Y,P,Q,D$ & $I_Y,I_P,I_Q,I_D$ & $x+j+2c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $K$ stands for its copy on the edge into $t_L$.
+
+\head{Ports and terminal wires}
+The full tuple of outputs determines both messages by exact recovery.
+It is a deterministic function of them, so its entropy is $2b_*-\Delta$.
+For each side $s$ its output map is injective by full product support, so its outputs have entropy $b_*-\Delta_s$.
+Subtract the budgets of the other outputs on that side.
+Any group of ports of total budget $d'$ therefore has entropy at least $d'-\Delta_s$ even conditional on all remaining ports on that side.
+In particular disjoint groups on one side have mutual information at most $\Delta_s$.
+
+For a subtuple $T'$ of incoming wires of total budget $d'$ at $t_s$, exact decoding and the budget $b_*-d'$ of the remaining wires give
+\begin{equation}\label{eq:terminal}
+        I(T';S_s)\ge d'-\Delta_s,\qquad H(T'\mid S_s)\le\Delta_s .
+\end{equation}
+From now on we give $t_L$ the full $K$ in place of its copy. It has the same budget and determines that copy.
+Equation~\eqref{eq:terminal} holds under any coupling preserving the marginal of $S_s$.
+The decoder works on every input pair, and the proof uses only this exactness and $H(S_s)$.
+
+\head{The paired outputs of $Z$}
+The word $Z$ helps to deliver data in opposite directions.
+The inputs to $I_D$ are $Z,E$, and those to $I_E$ are $Z,D$, where $E$ is a left port and $D$ a right port. Thus
+\[
+\begin{aligned}
+ I(I_D;S_R)&\le I(Z;S_R\mid E),\\
+ I(I_E;S_L)&\le I(Z,D;E)+H(Z\mid E,S_R).
+\end{aligned}
+\]
+For the first bound use $E\perp S_R$.
+For the second, split $E$ off from $S_L$, bound $I(I_E;E)$ by $I(Z,D;E)$, and supply $S_R$ to bound $I(I_E;S_L\mid E)$.
+This costs no information about $S_L$ given $E$ and determines $D$.
+Adding and using~\eqref{eq:terminal} gives
+\[
+\begin{aligned}
+ 2c-\Delta&\le H(Z\mid E)+I(Z,D;E)\\
+           &=H(Z\mid D)+I(Z;D\mid E)\le c+I(Z;D\mid E),
+\end{aligned}
+\]
+where the equality uses $D\perp E$.
+Both $H(D\mid Z,E)$ and $H(Z\mid D,E)$ are at most $\Delta$.
+We deduce
+\begin{equation}\label{eq:guard}
+         H(D\mid G,Q,W,C,V)\le \Delta+\Delta_L,\qquad
+         H(I_D\mid D)\le \Delta+\Delta_R .
+\end{equation}
+Indeed, adding $E$ to $R_0=(G,Q,W,C,V)$ determines $Z$.
+Removing $E$ costs at most $I(D;E\mid R_0)\le I(D,R_0;E)\le\Delta_L$.
+Here $(D,R_0)$ is a function of $(J,N,S_R)$, and $S_R$ is independent of the left message.
+For the second inequality, $H(I_D\mid D,E)\le H(Z\mid D,E)\le\Delta$ and
+$I(I_D;E\mid D)\le I(I_D;E\mid S_R)\le\Delta_R$ by independence and~\eqref{eq:terminal}.
+
+\head{The entropy of $K$}
+Given $J,S_R$, the only unknown input needed to produce $I_J$ is $L$, so $H(I_J\mid J,S_R)\le h$.
+The direct left wire and $I_E$ together have budget $x+c$.
+Since $S_L$ is recovered at $t_L$ and $S_R$ is independent of $S_L$,
+\[
+ b_*-\Delta_L\le H(J,K\mid S_R)+h+x+c,
+ \qquad H(J,K\mid S_R)\ge j+c-\Delta_L-h .
+\]
+Subtracting at most $j$ bounds $H(K\mid J,S_R)$ from below.
+For the second bound below, keep $J,K$ together. Since $Y$ is a function of $S_R$,
+\[
+ H(M\mid K)=H(Y)+H(J,K\mid Y)-H(K)
+  \ge x-\Delta_R+H(J,K\mid S_R)-c .
+\]
+Thus
+\begin{equation}\label{eq:effective}
+       H(K\mid M)\ge c-\Delta_L-h,\qquad
+       H(M\mid K)\ge j+x-\Delta-h .
+\end{equation}
+We will repeatedly use $H(K\mid S_L)\le\Delta_L$ from~\eqref{eq:terminal}.
+
+\head{Recovering right ports}
+For a right terminal wire $Z_1$ and a tuple $R$ of right ports, independence implies
+\[
+ I(Z_1;S_L\mid R)\le I(Z_1,S_R;S_L\mid R)
+      =I(Z_1;S_L\mid S_R)\le\Delta_R .
+\]
+Given $S_L,Y$, the words $W,J$ are known. This leaves only $K$ to produce $I_Y$.
+Given $S_L,P,Y$, the words $F,W,Z_0$ are known, again leaving only $K$ for $I_P$.
+Given $S_L,D,Y,Q$, all inputs to $I_Q$ are known.
+Consequently
+\[
+ H(I_Y\mid Y)\le\Delta,\qquad
+ H(I_P\mid P,Y)\le\Delta,\qquad H(I_Q\mid D,Y,Q)\le\Delta_R .
+\]
+Now~\eqref{eq:terminal} gives $H(I_P,I_Y)\ge j+x-\Delta_R$ and
+$H(I_Q,I_D,I_Y)\ge 2c+x-\Delta_R$.
+Bound the first from above by $H(Y)+H(I_P\mid Y)+H(I_Y\mid Y)$, and the second by
+\[
+         H(D,Y)+H(I_Q\mid D,Y)+H(I_D\mid D)+H(I_Y\mid Y).
+\]
+Using~\eqref{eq:guard} gives
+\[
+ H(I_P\mid Y)\ge j-\Delta-\Delta_R,\qquad
+ H(I_Q\mid D,Y)\ge c-2\Delta-2\Delta_R .
+\]
+Reverse the conditional entropies, for example by writing
+$H(P\mid I_P,Y)=H(P\mid Y)+H(I_P\mid P,Y)-H(I_P\mid Y)$.
+Using also $H(I_Y)\ge x-\Delta_R$, we obtain
+\begin{equation}\label{eq:right}
+\begin{aligned}
+ H(Y\mid W,J,K)&\le H(Y\mid I_Y)\le \Delta+\Delta_R,\\
+ H(P\mid F,W,K,Y,Z_0)&\le H(P\mid I_P,Y)\le 2\Delta+\Delta_R,\\
+ H(Q\mid G,D,W,B^+,U_B)&\le H(Q\mid I_Q,D,Y)\le 2\Delta+3\Delta_R .
+\end{aligned}
+\end{equation}
+
+\head{Counting the word $F$ once}
+On the left we have $H(I_J\mid J,S_R)\le h$ and $I(I_J;S_R\mid J)\le\Delta_L$ by the same independence argument.
+Thus $H(I_J\mid J)\le h+\Delta_L$, and~\eqref{eq:terminal} gives
+$H(J\mid F,P)\le H(J\mid I_J)\le 2\Delta_L+h$.
+Put $T_0=(W,K,Y,Z_0)$.
+The tuple $(J,T_0)$ is determined by $S_L,Y,Q,D$, which exclude port $P$.
+Hence $H(P\mid J,T_0)\ge j-\Delta_R$ by the right port bound.
+Supply $F$ and then use~\eqref{eq:right} to get
+\[
+\begin{aligned}
+ H(J\mid T_0)+j-\Delta_R
+   &\le H(J,P\mid T_0)\\
+   &\le j+H(P\mid F,T_0)+H(J\mid F,P)\le j+2\Delta+\Delta_R+2\Delta_L+h .
+\end{aligned}
+\]
+Put $\eta=4\Delta+h$, so $H(J\mid T_0)\le\eta$.
+Given $C,B^+$ we have $Z_0,Y$.
+Without them we may pay their total budget $2x$. It follows that
+\begin{equation}\label{eq:small}
+           H(M\mid W,K,C,B^+)\le\eta,\qquad
+           H(M\mid W,K)\le2x+\eta .
+\end{equation}
+Only the dependence of $Z_0$ on $C$ and its budget enter this bound.
+
+\head{Three estimates of the internal key}
+Define
+\[
+   O_A=(W,A,U_A),\qquad O_B=(W,B^+,U_B),\qquad O_C=(W,C,V).
+\]
+The three estimates share one subtraction. For any of these observations $O$, a function of $S_L,Y$, we have
+\[
+\begin{aligned}
+ H(Q,D\mid O,K)&\ge H(Q,D\mid S_L,Y,K)\\
+  &\ge H(Q,D\mid Y)-H(K\mid S_L)\ge 2c-\Delta .
+\end{aligned}
+\]
+The last line uses the original product law and the right port bound. Hence
+\[
+     H(K\mid O)\le H(K,Q,D\mid O)-2c+\Delta .
+\]
+For $O_A$, knowing $Q,D$ suffices to compute $G$ and then $K$.
+For $O_B$, first supply $G,D$ at cost at most $2c$. The residual entropy of $Q$ is at most $2\Delta+3\Delta_R$ by~\eqref{eq:right}.
+For $O_C$, supply $G,Q$ instead. The residual entropy of $D$ is at most $\Delta+\Delta_L$ by~\eqref{eq:guard}.
+In both cases $G,Q,D$ determine $K$. Thus
+\begin{equation}\label{eq:three}
+\begin{aligned}
+ H(K\mid O_A)&\le\Delta, & H(K\mid O_B)&\le3\Delta+3\Delta_R,\\
+ H(K\mid O_C)&\le2\Delta+\Delta_L .
+\end{aligned}
+\end{equation}
+Keeping the two ports together avoids a second charge for dropping a conditioning variable.
+
+\subsection{A bound that survives changing the input law}\label{sec:lift}
+
+The port estimates above use independence of the two sources.
+We need to resample $J,Y$, which will generally destroy that independence.
+We need one estimate that holds under every coupling of their original marginals.
+The code on the deleted graph defines maps $C=C(J)$, $A=A(J)$ and $B=B(C,Y)$.
+
+\begin{lemma}\label{lem:couple}
+For any coupling of the marginals of $J,Y$, with these same three maps,
+\begin{equation}\label{eq:couple}
+                         H(J\mid A,B^+)\le h+\Delta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lift the coupling to full messages by drawing $S_L,S_R$ independently conditional on $J,Y$ from the respective original laws of $S_L$ given $J$ and $S_R$ given $Y$.
+The full one-source marginals are unchanged.
+The word $I_J$ is a function of $A,B^+,P,L$.
+In this lift $(A,B^+,P)$ depends on $S_L$ only through $J$.
+By~\eqref{eq:terminal},
+\[
+       j-\Delta_L\le I(I_J;S_L)\le I(A,B^+,P;J)+h .
+\]
+The law of $(Y,P)$ is unchanged and $J\to Y\to P$ is a Markov chain.
+Since $A,B^+$ are determined by $J,Y$,
+\[
+      I(J;P\mid A,B^+)\le I(J,Y;P)=I(Y;P)\le\Delta_R .
+\]
+Use $H(J)\le j$ to conclude~\eqref{eq:couple}.
+\end{proof}
+
+Return to the original product law and set $T=(W,K)$.
+Keep $C,T$ and draw $J',Y'$ independently conditional on $C,T$ from their respective conditional marginals.
+Set $A'=A(J')$ and $(B^+)'=(B(C,Y'),Y')$.
+We have $C=C(J')$, and $J',Y'$ have the required individual marginals.
+Lemma~\ref{lem:couple} applies to their joint law before conditioning on $T$.
+Conditioning can only reduce the entropy, so
+\begin{equation}\label{eq:cross}
+\begin{aligned}
+ H(C\mid A',(B^+)',T)+H(J\mid A,C,T)
+    &= H(J'\mid A',(B^+)',T)\\
+    &\le h+\Delta .
+\end{aligned}
+\end{equation}
+In the equality we used conditional independence given $C,T$ and preservation of the $(J,C,T)$ marginal.
+This charges the two ambiguities together, using the budget $h$ of $L$ only once.
+We never require the resampled inputs to reproduce $W,K$, and we use~\eqref{eq:right} only under the original law.
+
+\subsection{The final entropy balance}\label{sec:balance}
+
+Conditional independence of $A',(B^+)'$ given $C,T$, followed by subadditivity given $T$, gives
+\[
+ H(C\mid T)+H(A\mid C,T)+H(B^+\mid C,T)
+ \le H(A\mid T)+H(B^+\mid T)+H(C\mid A',(B^+)',T).
+\]
+Indeed the left side is $H(C,A',(B^+)'\mid T)$.
+As $A,C$ are functions of $J$ and $B^+$ is a function of $M$, we have
+\[
+\begin{aligned}
+ H(A\mid C,T)&=H(M\mid C,T)-H(J\mid A,C,T)-H(Y\mid J,W,K),\\
+ H(B^+\mid C,T)&=H(M\mid C,T)-H(M\mid C,T,B^+)
+                    \ge H(M\mid C,T)-\eta .
+\end{aligned}
+\]
+Insert~\eqref{eq:right}, \eqref{eq:small} and~\eqref{eq:cross}. The total loss is
+$(h+\Delta)+(\Delta+\Delta_R)+\eta=6\Delta+\Delta_R+2h$, so
+\[
+       2H(M\mid T)\le H(A\mid T)+H(B^+\mid T)+H(C\mid T)+6\Delta+\Delta_R+2h .
+\]
+Use $H(M\mid W,K)\ge H(M\mid K)-H(W\mid K)$.
+Expanding the terms in $A,B^+$ as in Lemma~\ref{lem:four} cancels the two copies of $H(W\mid K)$, which gives
+\[
+\begin{aligned}
+  2H(M\mid K)\le{}& a+b_0+x+H(W\mid A,K)+H(W\mid B^+,K)\\
+                  &{}+H(C\mid W,K)+6\Delta+\Delta_R+2h .
+\end{aligned}
+\]
+This step permits $H(W\mid M,K)>0$.
+By~\eqref{eq:small}, $H(W\mid K)\ge H(M\mid K)-2x-\eta$, whence
+\[
+       H(C\mid W,K)\le c+H(W\mid C,K)-H(M\mid K)+2x+\eta .
+\]
+For each $(R,U_R,\lambda_R)$ in $\{(A,U_A,u),(B^+,U_B,u),(C,V,v)\}$, the chain rule gives
+\[
+\begin{aligned}
+ H(W\mid R,K)
+   &=H(W\mid R)-H(K\mid R)+H(K\mid W,R)\\
+   &\le w-c+\Delta_L+h+\lambda_R+H(K\mid W,R,U_R).
+\end{aligned}
+\]
+Here $R$ is a function of $M$, so~\eqref{eq:effective} lower-bounds the subtracted entropy.
+Collecting the loss terms before the last application of~\eqref{eq:effective} gives
+\[
+\begin{aligned}
+ &(6\Delta+\Delta_R+2h)+\eta+3(\Delta_L+h)
+                  +\sum_{R\in\{A,B,C\}} H(K\mid O_R)\\
+ &\quad\le(6\Delta+\Delta_R+2h)+(4\Delta+h)+3(\Delta_L+h)
+                  +6\Delta+3\Delta_R+\Delta_L\\
+ &\quad=20\Delta+6h ,
+\end{aligned}
+\]
+where we used~\eqref{eq:three} and $\Delta_L+\Delta_R=\Delta$. We conclude
+\[
+\begin{aligned}
+ 3(j+x)-3\Delta-3h
+    &\le 3H(M\mid K)\\
+    &\le a+b_0+x+c+2x+3(w-c)+2u+v+20\Delta+6h\\
+    &=3c+4x+t/2+v+20\Delta+10h .
+\end{aligned}
+\]
+The last $4h$ comes from $a$ and three copies of $w$.
+Since $j=c+x$, this reduces to
+\[
+                      \delta=2x-v-t/2\le23\Delta+13h .
+\]
+Now $\Delta=2b_*-r_L-r_R$.
+This proves~\eqref{eq:sumtwo} at every block length and hence in the closed region.
+Together with \secref{sec:twocode} it proves Theorem~\ref{thm:two} and completes Theorem~\ref{thm:bit}.
+The converse supplies a lower bound on the common-rate loss. We do not know the exact deleted capacity for two unicast pairs.
+
+\section{Edge capacity and network depth}\label{sec:depth}
+
+\subsection{From a binary word to an ordinary edge}
+
+On either graph of Theorem~\ref{thm:bit}, an edge of capacity $\lambda>0$ permits a binary word as soon as $n\lambda\ge1$.
+At $\lambda=0$ the one possible word can be fixed locally at the head.
+Thus the zero-error common capacity is discontinuous at zero.
+For vanishing error the corner is already achievable on deletion, and the same individual cuts continue to bound it for every $\lambda$.
+
+A single bit per block cannot increase the common rate from zero to a positive value.
+If the deleted rate were zero, Proposition~\ref{prop:cut} would give a required cut of capacity zero.
+Fix the other messages. Even with the binary edge there could then be at most two distinguishable values of the corresponding message per block, giving rate zero in the limit.
+
+\head{A multiplicative bound when the sender can reach the sinks}
+Suppose a helper $a\to b$ has at most $L$ possible words per block, where $L$ is fixed. Assume that after deletion $a$ has a positive-capacity path to every demanding sink at or downstream of $b$.
+Then any zero-error rate vector on the augmented graph, divided by $L$, belongs to the deleted zero-error region.
+
+Indeed, fix the helper input at $b$ successively to each possible word and transmit all $L$ resulting transcripts on the ordinary edges. A length-$n$ code fits in $Ln$ uses. The inputs at $a$ are unaffected by the choice, by acyclicity. Thus $a$ knows which transcript is correct and can send its index along the stipulated paths in $O(1)$ further uses. Each affected sink selects that transcript. All other sinks receive the same data in every transcript.
+Both graphs of Theorem~\ref{thm:bit} satisfy the path condition. In the four-source graph $o$ reaches $T$ via $L$ and $T_B$ via $W$. In the two-pair graph it reaches both terminals via $W$ and its descendants. Thus on these examples a binary helper can multiply the zero-error common rate by at most two, even when the additive change is large.
+
+\head{Integer capacities}
+Scaling the ordinary edges converts either strict gap into an additive loss exceeding one bit per use on deletion of a capacity-one edge.
+The same argument works with the bounded numbers of bits in~\cite{four,two}.
+Here the augmented code still uses just one bit in total.
+Let $B=c$ in Theorem~\ref{thm:exactfour} and $B=b_*$ in Theorem~\ref{thm:two}.
+In each case $B<210$ and the deleted common rate is at most $B-g$ for $g=17h/46$, by~\eqref{eq:params}.
+Take $m=2^{40}$, replace each ordinary capacity $s$ by $\lceil ms\rceil$ and give $o\to q$ capacity one.
+Every positive ordinary capacity is at least $h$, so
+\[
+                       ms\le\lceil ms\rceil\le(m+2048)s .
+\]
+A length-$n$ code on the rounded deleted graph fits on the original deleted graph in $(m+2048)n$ uses.
+Conversely the rounded augmented graph can simulate $mn$ uses of the original binary code in $n$ uses.
+The zero-error common-rate drop is at least
+\[
+             mB-(m+2048)(B-g)\ \ge\ 2^{40}g-2048B>1 .
+\]
+Increasing the integer multiplier gives arbitrarily large additive drops at fixed graph order.
+
+\subsection{Why depth two cannot separate the criteria}\label{sec:interpolate}
+
+Depth is the number of edges on a longest directed path.
+Nunley's two-stage multiple-unicast theorem~\cite{nunley} proves routing optimality and a strong converse for independent messages indexed by sender and receiver.
+It includes the unicast case below and allows several independent messages at one source. Direct edges can be represented by private relays.
+Here one message may be requested at several sinks. The same first-edge transmissions must then serve several different collections of paths.
+Polynomial evaluations let each sink choose its own collection.
+
+\begin{theorem}\label{thm:shallow}
+Suppose that distinct indegree-zero sources each hold one independent message, the demanding sinks are distinct from the sources and have outdegree zero, and the network has depth at most two.
+Then $\Rz=\Rv=\mathcal R_\ep$ for every $0<\ep<1$, even with repeated demands.
+Under these terminal conventions the minimum depth for a separation is three.
+\end{theorem}
+\begin{proof}
+Discard edges on no source-to-sink path.
+Every remaining path from a source to a sink is direct or uses a single relay.
+Fix a sink $t$ and any subset $U$ of the sources it requests.
+Fix all other messages and count across a cut of capacity $b$ separating $U$ from $t$.
+For ordinary edges the fraction of correct tuples is at most $2^{nb}/\prod_{i\in U}N_i$. A single binary helper could add at most a factor of two to this count, so we can ignore it when forming the limiting cut inequalities.
+It follows that $\sum_{i\in U}r_i\le b$ for every limiting rate vector in $\mathcal R_\ep$.
+
+For this sink alone join a supersource to each requested source by an edge of capacity $r_i$.
+The inequalities just proved ensure that every supersource cut has capacity at least the sum of the requested rates.
+Max-flow min-cut gives a flow saturating those new edges.
+Decompose it into paths and repeat separately for every sink.
+
+Approximate the finitely many path amounts from below by rationals and take a common denominator $D$.
+For each source $i$ take the minimum $k_i$ of its resulting total packet counts over all sinks requesting it.
+At every such sink \emph{trim the excess paths to exactly $k_i$ packets from source $i$}, removing integral packets from the path counts.
+Then $k_i/D$ approaches $r_i$ as the approximation is refined.
+On each physical edge reserve the maximum packet count used by any one sink's flow. An edge of capacity $s$ needs at most $Ds$ slots.
+
+Represent the $k_i$ packets of source $i$ as coefficients of a polynomial of degree less than $k_i$ over $\F_{2^m}$.
+Ignore sources with $k_i=0$.
+Choose $m$ large enough for distinct evaluation points across all outgoing slots of each source, and place one evaluation in each slot.
+For each sink separately assign its paths distinct slots on every first edge they use.
+Different sinks can reuse a slot.
+A relay forwards the assigned packets on the corresponding second edges, each of which serves just one sink.
+Direct paths use their own slots.
+Each sink receives $k_i$ distinct evaluations for every requested source and interpolates its polynomial.
+
+The schedule takes $Dm$ channel uses, so each packet uses $m$ bits and the achieved rates are $k_i/D$.
+Repeat the schedule and take the closure to get zero error throughout $\mathcal R_\ep$.
+The 26-edge graph of \secref{sec:integer} gives a separation at depth three. Theorem~\ref{thm:power} shows sharpness even for multiple unicast with unit edges, by taking $d$ large enough that $(47/48)^d+(5/8)^d<1$.
+\end{proof}
+
+\head{Limits of the results}
+The exact loss for the rational family in Theorem~\ref{thm:power} gives a polynomial lower bound on the worst common-rate loss with $k$ unicast pairs. Proposition~\ref{prop:cut} gives a linear upper bound. The exponent for the worst case remains undetermined.
+Theorem~\ref{thm:bit} settles the size of the smallest useful helper alphabet on its examples. It does not determine the smallest graph admitting such a gain or the exact two-unicast capacity after deletion.
+
+\section*{Scope of the finite checks}
+
+The rank and distinctness calculation in Lemma~\ref{lem:array} is the only computational step in the proofs. Theorem~\ref{thm:power} is independent of it.
+The program \texttt{verify.py} reproduces Table~\ref{tab:rank}, checks the field identities, graph data, linear codes and constants, and tests~\eqref{eq:local} and~\eqref{eq:partial} on small alphabets.
+It checks addresses and unicast demands at small powers and runs a full block at $d=2$.
+The information bounds, feasibility argument, induction, averaging and limits are analytic.
+
+\section*{Author contributions and use of AI}
+
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+
+\bibitem{colocated}
+M.~Langberg and M.~Effros.
+\href{https://doi.org/10.1109/ALLERTON.2011.6120342}{Network coding: Is zero error always possible?}
+In \emph{49th Annual Allerton Conference on Communication, Control, and Computing}, pp.~1478--1485, 2011. \arxiv{1102.3162}.
+
+\bibitem{edge}
+M.~Langberg and M.~Effros.
+\href{https://doi.org/10.1109/TIT.2019.2949803}{The edge-removal problem's connections to the zero-error and $\delta$-dependence problems in network coding}.
+\emph{IEEE Transactions on Information Theory}, 66(2), 900--913, 2020.
+
+\bibitem{undirected}
+M.~Langberg and M.~Effros.
+\href{https://doi.org/10.1109/ISIT45174.2021.9518243}{Edge removal in undirected networks}.
+In \emph{IEEE International Symposium on Information Theory}, pp.~1421--1426, 2021. \arxiv{2005.10315}.
+
+\bibitem{four}
+Q.~Peng and P.~Wu.
+Zero-error capacity in directed network coding: Separation from vanishing error and discontinuity under edge removal.
+Zenodo, 2026. \publicdoi{10.5281/zenodo.25661375}.
+
+\bibitem{two}
+Q.~Peng and P.~Wu.
+A zero-error gap for two unicast pairs in a noiseless directed acyclic network.
+Zenodo, 2026. \publicdoi{10.5281/zenodo.25661527}.
+
+\bibitem{bit}
+M.~Langberg and M.~Effros.
+\href{https://doi.org/10.1109/GLOCOMW.2016.7848976}{On the capacity advantage of a single bit}.
+In \emph{IEEE Globecom Workshops}, pp.~1--6, 2016. \arxiv{1607.07024}.
+
+\bibitem{mergen}
+G.~Mergen.
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/network-coding-adder-relativization.html}{An adder-relativization barrier for zero-error network coding and edge removal}.
+Preprint, 2026.
+
+\bibitem{product}
+A.~Blasiak, R.~Kleinberg and E.~Lubetzky.
+\href{https://doi.org/10.1109/FOCS.2011.39}{Lexicographic products and the power of non-linear network coding}.
+In \emph{52nd IEEE Symposium on Foundations of Computer Science}, pp.~609--618, 2011. \arxiv{1108.2489}.
+
+\bibitem{conditional}
+T.~Kaced and A.~Romashchenko.
+\href{https://doi.org/10.1109/TIT.2013.2274614}{Conditional information inequalities for entropic and almost entropic points}.
+\emph{IEEE Transactions on Information Theory}, 59(11), 7149--7167, 2013. \arxiv{1207.5742}.
+
+\bibitem{dz}
+R.~Dougherty and K.~Zeger.
+\href{https://doi.org/10.1109/TIT.2006.883634}{Nonreversibility and equivalent constructions of multiple-unicast networks}.
+\emph{IEEE Transactions on Information Theory}, 52(11), 5067--5077, 2006.
+
+\bibitem{wle}
+M.~F. Wong, M.~Langberg and M.~Effros.
+\href{https://doi.org/10.1109/Allerton.2013.6736710}{On a capacity equivalence between multiple multicast and multiple unicast}.
+In \emph{51st Annual Allerton Conference on Communication, Control, and Computing}, pp.~1537--1544, 2013.
+
+\bibitem{mcj}
+H.~Maleki, V.~R. Cadambe and S.~A. Jafar.
+\href{https://doi.org/10.1109/TIT.2014.2338865}{Index coding---an interference alignment perspective}.
+\emph{IEEE Transactions on Information Theory}, 60(9), 5402--5432, 2014.
+\arxiv{1205.1483}.
+
+\bibitem{networkindex}
+Dugongue/MathProofs.
+\href{https://github.com/Dugongue/MathProofs/blob/main/NetworkIndexTransfer/README.md}{One bit per block changes the zero-error region of a noiseless network}.
+NetworkIndexTransfer, 2026.
+
+\bibitem{multicast}
+S.-Y.~R. Li, R.~W. Yeung and N.~Cai.
+\href{https://doi.org/10.1109/TIT.2002.807285}{Linear network coding}.
+\emph{IEEE Transactions on Information Theory}, 49(2), 371--381, 2003.
+
+\bibitem{nunley}
+J.~Nunley.
+\href{https://hexagonmath.org/2612.05107v2}{Routing is optimal for two-stage multiple unicast}.
+Hexagon 2612.05107, 2026. \href{https://github.com/joshnunley/two-stage-unicast}{Paper and proofs}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
